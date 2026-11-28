@@ -112,8 +112,10 @@ const CREATIONS = [
     ],
     points: ['Organigrammes modifiables', 'Plan d’action et calendrier', 'Meilleurs moments pour se réunir', 'Accès protégé'],
     langues: ['FR'],
-    // Site avec serveur et accès protégé : il ne s'ouvre qu'en local (node agecr/serveur.js).
+    // Site avec serveur et accès protégé (identifiant et mot de passe de l'exécutif).
+    // En local : node agecr/serveur.js ; en ligne : Render + Neon (voir agecr/MISE-EN-LIGNE.md).
     lien: 'http://localhost:8771',
+    enLigne: 'https://agecr-executif.onrender.com',
     prive: true,
   },
 ];
