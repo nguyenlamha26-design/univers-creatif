@@ -96,6 +96,26 @@ const CREATIONS = [
     lien: '../le-ptit-glouton/',
     enLigne: 'https://nguyenlamha26-design.github.io/le-ptit-glouton/',
   },
+  {
+    id: 'agecr-executif',
+    nom: 'Espace exécutif AGECR',
+    accroche: 'L’outil de travail du comité exécutif étudiant',
+    description:
+      'Un espace privé pour l’association étudiante du Cégep de Rimouski : organigrammes modifiables, plan d’action de l’année, calendrier d’activités, horaire des disponibilités, carnet de mémoire avec photos, responsables des programmes et procédures pour défendre les droits étudiants.',
+    emoji: '🏛️',
+    planete: ['#6fb3e8', '#1f5fa8', '#c9e4ff'],
+    categories: ['Engagement', 'Apprendre'],
+    chiffres: [
+      ['10', 'sections'],
+      ['34', 'programmes'],
+      ['6', 'thèmes de couleurs'],
+    ],
+    points: ['Organigrammes modifiables', 'Plan d’action et calendrier', 'Meilleurs moments pour se réunir', 'Accès protégé'],
+    langues: ['FR'],
+    // Site avec serveur et accès protégé : il ne s'ouvre qu'en local (node agecr/serveur.js).
+    lien: 'http://localhost:8771',
+    prive: true,
+  },
 ];
 
 const VIDEOS = [

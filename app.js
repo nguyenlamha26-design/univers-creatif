@@ -59,7 +59,9 @@
       <div class="carte-pied">
         ${c.avec ? `<p class="avec">${esc(c.avec)}</p>` : ''}
         <div class="langues">${c.langues.map((l) => `<span>${l}</span>`).join('')}</div>
-        <a class="explorer" href="${esc(lienDe(c))}"${cible}>Explorer ${externe ? '↗' : '→'}</a>
+        ${c.prive && !enLocal && !c.enLigne
+          ? '<span class="explorer prive" title="Réservé aux membres de l’exécutif">🔒 Accès réservé</span>'
+          : `<a class="explorer" href="${esc(lienDe(c))}"${cible}>Explorer ${externe ? '↗' : '→'}</a>`}
       </div>`;
     grille.append(carte);
   });
