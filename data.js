@@ -2,10 +2,13 @@
 //  Univers créatif de Lam Ha — tout le contenu modifiable est ici.
 //
 //  Ajouter une création : copier un bloc de CREATIONS et changer les champs.
-//    lien      : adresse de la création (relative à ce dossier, ou https://…)
+//    lien      : adresse en local (relative à ce dossier, ou https://…)
+//    enLigne   : adresse publique, utilisée sur le site publié (GitHub Pages)
 //    planete   : deux couleurs du dégradé de la planète + couleur de l'anneau
 //    categories: sert aux filtres (Jeux, Apprendre, Entrepreneuriat, Voyage…)
 //  Ajouter une vidéo : ajouter une ligne dans VIDEOS (fichier dans /videos).
+//  Ces vidéos ne sont lues qu'en local : la salle de projection est masquée sur le
+//  site publié, sauf pour les vidéos qui ont une adresse enLigne: 'https://…'.
 // =====================================================================
 
 const CREATRICE = {
@@ -53,6 +56,7 @@ const CREATIONS = [
     points: ['Fiches DEC et baccalauréats', 'Bourses et budget', 'Simulation d’une session', 'Modes clair et sombre'],
     langues: ['FR'],
     lien: '../orientation/',
+    enLigne: 'https://nguyenlamha26-design.github.io/Cap-etudes/',
   },
   {
     id: 'chambres-secretes',
@@ -71,6 +75,7 @@ const CREATIONS = [
     points: ['3 niveaux de difficulté', 'Mode enquête', 'Classement des joueurs', 'Commentaires'],
     langues: ['FR', 'EN', 'VI'],
     lien: '../jeu-evasion/',
+    enLigne: 'https://nguyenlamha26-design.github.io/les-chambres-secretes/',
   },
   {
     id: 'ptit-glouton',
@@ -89,6 +94,7 @@ const CREATIONS = [
     points: ['Histoires par pays', 'Films animés', 'Paniers cadeaux', 'Zone Insolite'],
     langues: ['FR'],
     lien: '../le-ptit-glouton/',
+    enLigne: 'https://nguyenlamha26-design.github.io/le-ptit-glouton/',
   },
 ];
 

@@ -7,6 +7,9 @@
     if (html != null) n.innerHTML = html;
     return n;
   };
+  // En local (serveur du projet) on ouvre les dossiers voisins ; une fois publié, les adresses publiques.
+  const enLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+  const lienDe = (x) => (enLocal ? x.lien : x.enLigne || x.lien);
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ---- Textes généraux
@@ -18,12 +21,18 @@
     `d’entreprise, des sites pour aider les jeunes à choisir leurs études et des mondes immersifs qui racontent ` +
     `des histoires. Cet univers rassemble toutes mes créations en un seul endroit : bonne exploration !`;
 
+  const videos = VIDEOS.filter((v) => enLocal || v.enLigne);
+  if (!videos.length) {
+    $('#videos').remove();
+    document.querySelector('.barre a[href="#videos"]').remove();
+  }
+
   const langues = new Set(CREATIONS.flatMap((c) => c.langues));
   $('#hero-chiffres').innerHTML = [
     [CREATIONS.length, CREATIONS.length > 1 ? 'créations' : 'création'],
-    [VIDEOS.length, 'vidéos'],
+    videos.length ? [videos.length, 'vidéos'] : null,
     [langues.size, 'langues'],
-  ].map(([n, t]) => `<div><strong>${n}</strong><span>${t}</span></div>`).join('');
+  ].filter(Boolean).map(([n, t]) => `<div><strong>${n}</strong><span>${t}</span></div>`).join('');
 
   // ---- Cartes-planètes
   const grille = $('#grille');
@@ -34,7 +43,8 @@
     carte.style.setProperty('--c2', c.planete[1]);
     carte.style.setProperty('--c3', c.planete[2]);
     carte.style.animationDelay = `${i * 0.08}s`;
-    const cible = c.externe ? ' target="_blank" rel="noopener"' : '';
+    const externe = /^https?:/.test(lienDe(c));
+    const cible = externe ? ' target="_blank" rel="noopener"' : '';
     carte.innerHTML = `
       <div class="planete-zone" aria-hidden="true">
         <div class="anneau"></div>
@@ -49,7 +59,7 @@
       <div class="carte-pied">
         ${c.avec ? `<p class="avec">${esc(c.avec)}</p>` : ''}
         <div class="langues">${c.langues.map((l) => `<span>${l}</span>`).join('')}</div>
-        <a class="explorer" href="${esc(c.lien)}"${cible}>Explorer ${c.externe ? '↗' : '→'}</a>
+        <a class="explorer" href="${esc(lienDe(c))}"${cible}>Explorer ${externe ? '↗' : '→'}</a>
       </div>`;
     grille.append(carte);
   });
@@ -73,9 +83,9 @@
   // ---- Vidéos
   const lecteur = $('#lecteur');
   const video = $('#lecteur-video');
-  const liste = $('#liste-videos');
-  VIDEOS.forEach((v) => {
-    const src = `../videos/${encodeURI(v.fichier)}`;
+  const liste = $('#liste-videos') || document.createElement('div');
+  videos.forEach((v) => {
+    const src = enLocal ? `../videos/${encodeURI(v.fichier)}` : v.enLigne;
     const b = el('button', 'video');
     b.type = 'button';
     b.innerHTML = `<div class="video-image"><video src="${src}#t=2" preload="metadata" muted></video></div><p>${esc(v.titre)}</p>`;
