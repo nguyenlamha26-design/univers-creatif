@@ -6,6 +6,13 @@
 //    enLigne   : adresse publique, utilisée sur le site publié (GitHub Pages)
 //    planete   : deux couleurs du dégradé de la planète + couleur de l'anneau
 //    categories: sert aux filtres (Jeux, Apprendre, Entrepreneuriat, Voyage…)
+//    garder    : champs à ne jamais remplacer par ceux du site en ligne, ex. ['accroche']
+//
+//  Mise à jour automatique : le nom, l'accroche et la description affichés viennent
+//  du site publié lui-même (titre de sa page et balise description), relus chaque
+//  heure par outils/maj-fiches.mjs. Les textes ci-dessous ne servent que de secours.
+//  Les nouveaux sites GitHub Pages du compte s'ajoutent seuls (sauf ceux d'AUTO.exclus) ;
+//  pour leur donner une planète, des couleurs et des catégories, ajoute-les ici.
 //  Ajouter une vidéo : ajouter une ligne dans VIDEOS (fichier dans /videos).
 //  Ces vidéos ne sont lues qu'en local : la salle de projection est masquée sur le
 //  site publié, sauf pour les vidéos qui ont une adresse enLigne: 'https://…'.
@@ -16,6 +23,11 @@ const CREATRICE = {
   nomComplet: 'Lam Ha Nguyen',
   ville: 'Rimouski, Québec',
   devise: 'Des jeux, des simulateurs et des histoires pour apprendre en s’amusant.',
+};
+
+const AUTO = {
+  compteGitHub: 'nguyenlamha26-design',
+  exclus: ['univers-creatif'],
 };
 
 const CREATIONS = [
@@ -37,7 +49,7 @@ const CREATIONS = [
     langues: ['FR', 'VI'],
     avec: 'Cocréé avec Cedrick Proulx',
     lien: 'https://simulentreprise.onrender.com',
-    externe: true,
+    enLigne: 'https://simulentreprise.onrender.com',
   },
   {
     id: 'cap-etudes',
@@ -76,6 +88,7 @@ const CREATIONS = [
     langues: ['FR', 'EN', 'VI'],
     lien: '../jeu-evasion/',
     enLigne: 'https://nguyenlamha26-design.github.io/les-chambres-secretes/',
+    garder: ['accroche'], // son titre est trilingue : l'accroche reste celle d'ici
   },
   {
     id: 'ptit-glouton',
@@ -117,6 +130,7 @@ const CREATIONS = [
     lien: 'http://localhost:8771',
     enLigne: 'https://agecr-executif.onrender.com',
     prive: true,
+    garder: ['nom', 'accroche'], // sa page publique est celle de connexion
   },
 ];
 

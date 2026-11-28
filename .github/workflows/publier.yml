@@ -1,0 +1,46 @@
+# Publie l'Univers créatif sur GitHub Pages en relisant d'abord chaque création en ligne
+# (nom, accroche, description, nouveaux sites) : un changement sur un autre site
+# apparaît ici au plus tard une heure après, sans rien modifier à la main.
+name: Publier l'Univers créatif
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'   # chaque heure
+  workflow_dispatch:         # bouton « Run workflow » pour forcer une mise à jour
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Relire les créations en ligne
+        run: node outils/maj-fiches.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Préparer le site
+        run: |
+          mkdir _site
+          cp -r index.html styles.css app.js data.js fiches.json .nojekyll _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploiement
+        uses: actions/deploy-pages@v4

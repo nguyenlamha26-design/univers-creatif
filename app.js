@@ -1,5 +1,5 @@
 // Univers créatif de Lam Ha — affichage (le contenu est dans data.js)
-(() => {
+(async () => {
   const $ = (s) => document.querySelector(s);
   const el = (tag, cls, html) => {
     const n = document.createElement(tag);
@@ -11,6 +11,26 @@
   const enLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname);
   const lienDe = (x) => (enLocal ? x.lien : x.enLigne || x.lien);
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // ---- Mise à jour automatique : nom, accroche et description tels que publiés par chaque site
+  //      (fiches.json, régénéré chaque heure par outils/maj-fiches.mjs). Sans ce fichier, data.js suffit.
+  try {
+    const r = await fetch('fiches.json', { cache: 'no-cache' });
+    if (r.ok) {
+      const { fiches = {}, nouvelles = [] } = await r.json();
+      for (const c of CREATIONS) {
+        for (const [champ, valeur] of Object.entries(fiches[c.id] || {})) {
+          if (valeur && !(c.garder || []).includes(champ)) c[champ] = valeur;
+        }
+      }
+      const teintes = [['#7ee0c3', '#13795b', '#c8f5e8'], ['#ff9ec7', '#b5306f', '#ffd6e8'], ['#a5b4fc', '#3730a3', '#e0e7ff']];
+      nouvelles.forEach((n, i) => CREATIONS.push({
+        emoji: '✨', planete: teintes[i % teintes.length], categories: ['Nouveautés'],
+        chiffres: [], points: [], langues: [], accroche: '', description: '',
+        ...n, lien: n.enLigne,
+      }));
+    }
+  } catch { /* hors ligne ou fichier absent : on garde data.js */ }
 
   // ---- Textes généraux
   $('#devise').textContent = CREATRICE.devise;
@@ -52,10 +72,10 @@
         <div class="lune" style="animation-delay:-${i * 2.3}s"></div>
       </div>
       <h3>${esc(c.nom)}</h3>
-      <p class="accroche">${esc(c.accroche)}</p>
-      <p class="description">${esc(c.description)}</p>
-      <div class="chiffres">${c.chiffres.map(([n, t]) => `<div><strong>${esc(n)}</strong><span>${esc(t)}</span></div>`).join('')}</div>
-      <ul class="points">${c.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+      ${c.accroche ? `<p class="accroche">${esc(c.accroche)}</p>` : ''}
+      ${c.description ? `<p class="description">${esc(c.description)}</p>` : ''}
+      ${c.chiffres.length ? `<div class="chiffres">${c.chiffres.map(([n, t]) => `<div><strong>${esc(n)}</strong><span>${esc(t)}</span></div>`).join('')}</div>` : ''}
+      ${c.points.length ? `<ul class="points">${c.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
       <div class="carte-pied">
         ${c.avec ? `<p class="avec">${esc(c.avec)}</p>` : ''}
         <div class="langues">${c.langues.map((l) => `<span>${l}</span>`).join('')}</div>
