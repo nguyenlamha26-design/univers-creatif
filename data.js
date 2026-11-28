@@ -1,0 +1,105 @@
+// =====================================================================
+//  Univers créatif de Lam Ha — tout le contenu modifiable est ici.
+//
+//  Ajouter une création : copier un bloc de CREATIONS et changer les champs.
+//    lien      : adresse de la création (relative à ce dossier, ou https://…)
+//    planete   : deux couleurs du dégradé de la planète + couleur de l'anneau
+//    categories: sert aux filtres (Jeux, Apprendre, Entrepreneuriat, Voyage…)
+//  Ajouter une vidéo : ajouter une ligne dans VIDEOS (fichier dans /videos).
+// =====================================================================
+
+const CREATRICE = {
+  nom: 'Lam Ha',
+  nomComplet: 'Lam Ha Nguyen',
+  ville: 'Rimouski, Québec',
+  devise: 'Des jeux, des simulateurs et des histoires pour apprendre en s’amusant.',
+};
+
+const CREATIONS = [
+  {
+    id: 'simulentreprise',
+    nom: 'SimulEntreprise Québec',
+    accroche: 'Bâtir son entreprise, de l’idée à la relève',
+    description:
+      'Un simulateur entrepreneurial pour les 17 régions du Québec : six parcours guidés (démarrage, acquisition, fusion, succursale, succession, redressement), un coach virtuel propulsé par l’IA, le plan de son local en 2D et en 3D, et une simulation-jeu d’entreprise.',
+    emoji: '🚀',
+    planete: ['#ffb347', '#e0582b', '#ffd98a'],
+    categories: ['Entrepreneuriat', 'Apprendre', 'Jeux'],
+    chiffres: [
+      ['17', 'régions'],
+      ['6', 'parcours'],
+      ['15', 'scénarios de jeu'],
+    ],
+    points: ['Mon commerce : plan 2D et 3D', 'Coach IA', 'Simulation-jeu en 3 niveaux', 'Jeu Castor & Harfang'],
+    langues: ['FR', 'VI'],
+    avec: 'Cocréé avec Cedrick Proulx',
+    lien: 'https://simulentreprise.onrender.com',
+    externe: true,
+  },
+  {
+    id: 'cap-etudes',
+    nom: 'Cap Études',
+    accroche: 'Choisir son programme au cégep et à l’université',
+    description:
+      'Un site d’orientation pour les élèves du secondaire et du cégep : fiches de programmes, d’écoles et de résidences, bourses d’admission, budget, dates à retenir, et une simulation animée d’une session (horaire, examens, imprévus, saisons).',
+    emoji: '🎓',
+    planete: ['#7fd4ff', '#3b5bdb', '#b9e6ff'],
+    categories: ['Apprendre', 'Jeux'],
+    chiffres: [
+      ['12', 'critères de classement'],
+      ['6', 'thèmes de couleurs'],
+      ['38+', 'imprévus simulés'],
+    ],
+    points: ['Fiches DEC et baccalauréats', 'Bourses et budget', 'Simulation d’une session', 'Modes clair et sombre'],
+    langues: ['FR'],
+    lien: '../orientation/',
+  },
+  {
+    id: 'chambres-secretes',
+    nom: 'Les Chambres Secrètes',
+    accroche: 'Jeu d’évasion et jeu d’enquête',
+    description:
+      'Explorer, fouiller, déduire : vingt scénarios d’évasion, de la baie d’Hạ Long au train de nuit entre Rimouski et Mont-Joli, et des dossiers d’enquête à résoudre pièce par pièce, dont deux légendes du Vietnam d’autrefois.',
+    emoji: '🗝️',
+    planete: ['#c084fc', '#5b21b6', '#e9d5ff'],
+    categories: ['Jeux', 'Récits'],
+    chiffres: [
+      ['20', 'scénarios'],
+      ['143', 'énigmes'],
+      ['3', 'langues'],
+    ],
+    points: ['3 niveaux de difficulté', 'Mode enquête', 'Classement des joueurs', 'Commentaires'],
+    langues: ['FR', 'EN', 'VI'],
+    lien: '../jeu-evasion/',
+  },
+  {
+    id: 'ptit-glouton',
+    nom: 'Le P’tit Glouton',
+    accroche: 'Du coin de la rue à l’autre bout du monde',
+    description:
+      'Un site immersif en 3D : un globe magique part de Rimouski, des arcs dorés relient les pays, et chaque sucette ouvre l’histoire d’un pays et de ses friandises. Avec Glou la mascotte, des films animés pour chaque escale et un passeport gourmand.',
+    emoji: '🍭',
+    planete: ['#ffd166', '#c8553d', '#fff1c1'],
+    categories: ['Voyage', 'Récits'],
+    chiffres: [
+      ['3D', 'globe interactif'],
+      ['1', 'mascotte : Glou'],
+      ['🛂', 'passeport gourmand'],
+    ],
+    points: ['Histoires par pays', 'Films animés', 'Paniers cadeaux', 'Zone Insolite'],
+    langues: ['FR'],
+    lien: '../le-ptit-glouton/',
+  },
+];
+
+const VIDEOS = [
+  { fichier: 'promo-20s.mp4', titre: 'Promo en 20 secondes' },
+  { fichier: 'guide-simulentreprise.mp4', titre: 'Guide de SimulEntreprise' },
+  { fichier: 'guide-mon-commerce.mp4', titre: 'Guide de Mon commerce' },
+  { fichier: 'arene-vr.mp4', titre: 'Arène VR' },
+  { fichier: 'vr-decors-modulaires.mp4', titre: 'Décors modulaires en VR' },
+  { fichier: 'equipement-joueur.mp4', titre: 'Équipement du joueur' },
+  { fichier: 'demolition-et-vr.mp4', titre: 'Démolition et VR' },
+  { fichier: 'salle-demolition-bureau.mp4', titre: 'Salle de démolition : le bureau' },
+  { fichier: 'cycle-de-vie-miroir.mp4', titre: 'Cycle de vie du miroir' },
+];

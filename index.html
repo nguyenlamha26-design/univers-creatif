@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Univers créatif de Lam Ha</title>
+  <meta name="description" content="Toutes les créations de Lam Ha Nguyen : jeux, simulateurs, sites d’orientation et histoires immersives.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="ciel" aria-hidden="true"></canvas>
+
+  <header class="barre">
+    <a class="marque" href="#accueil"><span class="marque-astre">🪐</span> Univers créatif</a>
+    <nav>
+      <a href="#creations">Créations</a>
+      <a href="#videos">Vidéos</a>
+      <a href="#apropos">À propos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <p class="sur-titre">Bienvenue dans l’</p>
+      <h1>Univers créatif<br><em>de Lam Ha</em></h1>
+      <p class="devise" id="devise"></p>
+      <div class="hero-chiffres" id="hero-chiffres"></div>
+      <a class="bouton" href="#creations">Explorer les planètes ↓</a>
+    </section>
+
+    <section id="creations" class="section">
+      <div class="section-tete">
+        <h2>Les planètes</h2>
+        <p>Chaque création est un petit monde. Choisis-en un et pars à l’aventure.</p>
+      </div>
+      <div class="filtres" id="filtres" role="toolbar" aria-label="Filtrer les créations"></div>
+      <div class="grille" id="grille"></div>
+    </section>
+
+    <section id="videos" class="section">
+      <div class="section-tete">
+        <h2>La salle de projection</h2>
+        <p>Guides, promos et coulisses en vidéo.</p>
+      </div>
+      <div class="videos" id="liste-videos"></div>
+    </section>
+
+    <section id="apropos" class="section apropos">
+      <div class="apropos-carte">
+        <div class="apropos-astre" aria-hidden="true">✦</div>
+        <div>
+          <h2>À propos</h2>
+          <p id="apropos-texte"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>© <span id="annee"></span> <span id="pied-nom"></span> · Univers créatif</p>
+  </footer>
+
+  <dialog id="lecteur" class="lecteur">
+    <button class="fermer" id="fermer-lecteur" aria-label="Fermer">✕</button>
+    <h3 id="lecteur-titre"></h3>
+    <video id="lecteur-video" controls playsinline></video>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
