@@ -110,6 +110,25 @@ const CREATIONS = [
     enLigne: 'https://nguyenlamha26-design.github.io/le-ptit-glouton/',
   },
   {
+    id: 'contes-pop-up',
+    nom: 'Contes pop-up',
+    accroche: 'Des livres qui s’ouvrent et se racontent',
+    description:
+      'Dix contes et légendes en livres pop-up animés : Cendrillon, Blanche-Neige, La Belle et la Bête, La Petite Sirène, Aladin, et cinq légendes du Vietnam (Cây khế, Tấm Cám, Sơn Tinh Thủy Tinh, Thánh Gióng, Sự tích trầu cau). On tourne les pages, on touche le décor pour l’animer et une voix lit l’histoire.',
+    emoji: '📖',
+    planete: ['#9fe0b8', '#2f6b4a', '#f6c454'],
+    categories: ['Récits', 'Apprendre'],
+    chiffres: [
+      ['10', 'contes'],
+      ['50', 'scènes animées'],
+      ['3', 'langues lues à voix haute'],
+    ],
+    points: ['Livres pop-up en 3D', 'Lecture à voix haute', 'Lecture continue', 'Pistes pour raconter'],
+    langues: ['FR', 'EN', 'VI'],
+    lien: '../contes-pop-up/',
+    enLigne: 'https://nguyenlamha26-design.github.io/contes-pop-up/',
+  },
+  {
     id: 'agecr-executif',
     nom: 'Espace exécutif AGECR',
     accroche: 'L’outil de travail du comité exécutif étudiant',
