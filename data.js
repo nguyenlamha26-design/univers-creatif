@@ -168,9 +168,9 @@ const CREATIONS = [
     points: ['Factures lues par l’IA', 'Budgets mensuels', 'Meilleur prix sur 3 mois', 'Conseiller d’achat'],
     langues: ['VI'],
     // Site avec serveur et comptes (inscription ouverte).
-    // En local : node vi-khon/serveur.js ; en ligne : Render + Neon (voir vi-khon/MISE-EN-LIGNE.md),
-    // puis ajouter ici enLigne: 'https://….onrender.com'.
+    // En local : node vi-khon/serveur.js ; en ligne : Render + Neon (voir vi-khon/MISE-EN-LIGNE.md).
     lien: 'http://localhost:8773',
+    enLigne: 'https://vi-khon.onrender.com',
     garder: ['accroche'],
   },
 ];
