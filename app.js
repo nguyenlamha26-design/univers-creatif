@@ -81,6 +81,8 @@
         <div class="langues">${c.langues.map((l) => `<span>${l}</span>`).join('')}</div>
         ${c.prive && !enLocal && !c.enLigne
           ? '<span class="explorer prive" title="Réservé aux membres de l’exécutif">🔒 Accès réservé</span>'
+          : !enLocal && !c.enLigne && /^https?:\/\/localhost/.test(c.lien)
+          ? '<span class="explorer prive" title="Ce site n’est pas encore publié">🛠️ Bientôt en ligne</span>'
           : `<a class="explorer" href="${esc(lienDe(c))}"${cible}>Explorer ${externe ? '↗' : '→'}</a>`}
       </div>`;
     grille.append(carte);

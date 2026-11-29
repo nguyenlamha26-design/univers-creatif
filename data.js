@@ -151,6 +151,28 @@ const CREATIONS = [
     prive: true,
     garder: ['nom', 'accroche'], // sa page publique est celle de connexion
   },
+  {
+    id: 'vi-khon',
+    nom: 'Ví Khôn',
+    accroche: 'Quản lý tài chính thông minh',
+    description:
+      'Un site de finances personnelles en vietnamien : on téléverse une facture et l’IA détaille chaque article, la catégorie et le compte débité ; budgets mensuels avec alertes, flux d’entrées et de sorties, calendrier des soldes des marques, meilleur prix sur 3 mois, conseiller « faut-il l’acheter ? » et classement des enseignes (prix, écologie, livraison, distance, achat local).',
+    emoji: '👛',
+    planete: ['#5fd3ae', '#0f7a5c', '#f6c454'],
+    categories: ['Apprendre', 'Finances'],
+    chiffres: [
+      ['8', 'outils'],
+      ['2', 'pays : Vietnam et Québec'],
+      ['6', 'couleurs, clair et sombre'],
+    ],
+    points: ['Factures lues par l’IA', 'Budgets mensuels', 'Meilleur prix sur 3 mois', 'Conseiller d’achat'],
+    langues: ['VI'],
+    // Site avec serveur et comptes (inscription ouverte).
+    // En local : node vi-khon/serveur.js ; en ligne : Render + Neon (voir vi-khon/MISE-EN-LIGNE.md),
+    // puis ajouter ici enLigne: 'https://….onrender.com'.
+    lien: 'http://localhost:8773',
+    garder: ['accroche'],
+  },
 ];
 
 const VIDEOS = [
