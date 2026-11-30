@@ -178,7 +178,7 @@ const CREATIONS = [
     nom: 'Galerine',
     accroche: 'Des fonds d’écran vivants, à toucher et à personnaliser',
     description:
-      'Sept fonds d’écran calmes à télécharger gratuitement, en images pour l’ordinateur (jusqu’en 4K) et le téléphone, ou en version animée : un étang koï, un jardin zen avec une branche de sakura, une fenêtre de pluie, une prairie au vent, un ciel étoilé avec une aurore boréale, une lampe à lave et un feu de camp. Chacun cache un petit outil : liste de tâches, minuteur, bloc-notes, horloge, suivi d’habitudes, hydratation ou respiration guidée.',
+      'Sept fonds d’écran calmes à télécharger gratuitement, en images pour l’ordinateur (jusqu’en 4K) et le téléphone, ou en version animée : un étang koï, un jardin zen avec une branche de sakura, une fenêtre de pluie, une prairie au vent, un ciel étoilé avec une aurore boréale, une lampe à lave et un feu de camp. Chacun cache un petit outil : liste de tâches, minuteur, bloc-notes, horloge, suivi d’habitudes, hydratation ou respiration guidée. Et un atelier pour créer le sien : sa photo, un calendrier, ses tâches, un minuteur, une horloge et des pétales, de la neige ou des lucioles qui bougent.',
     emoji: '🌸',
     planete: ['#ffc6d9', '#c86b98', '#ffe3c4'],
     categories: ['Bien-être', 'Jeux'],
@@ -187,7 +187,7 @@ const CREATIONS = [
       ['7', 'outils cachés'],
       ['0 $', 'à télécharger'],
     ],
-    points: ['Images HD, 4K et téléphone', 'Version animée à toucher', 'Tâches, minuteur, habitudes', 'Windows, Mac, iPhone et Android'],
+    points: ['Images HD, 4K et téléphone', 'Atelier : sa photo et ses outils', 'Version animée à toucher', 'Windows, Mac, iPhone et Android'],
     langues: ['FR'],
     lien: '../galerine/',
     enLigne: 'https://nguyenlamha26-design.github.io/galerine/',
