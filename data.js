@@ -156,16 +156,16 @@ const CREATIONS = [
     nom: 'Ví Khôn',
     accroche: 'Quản lý tài chính thông minh',
     description:
-      'Un site de finances personnelles en vietnamien : on téléverse une facture et l’IA détaille chaque article, la catégorie et le compte débité ; budgets mensuels avec alertes, flux d’entrées et de sorties, calendrier des soldes des marques, meilleur prix sur 3 mois, conseiller « faut-il l’acheter ? » et classement des enseignes (prix, écologie, livraison, distance, achat local).',
+      'Un site de finances personnelles en vietnamien : on téléverse une facture et l’IA détaille chaque article, la catégorie et le compte débité ; une fiche de paie est classée (salaire, impôts, assurances, retraite) et le site demande si le classement convient ; patrimoine (immobilier, placements, or, argent) avec cours automatiques ; budgets mensuels avec alertes, flux d’entrées et de sorties, calendrier des soldes des marques, meilleur prix sur 3 mois, conseiller « faut-il l’acheter ? » et classement des enseignes (prix, écologie, livraison, distance, achat local).',
     emoji: '👛',
     planete: ['#5fd3ae', '#0f7a5c', '#f6c454'],
     categories: ['Apprendre', 'Finances'],
     chiffres: [
-      ['8', 'outils'],
+      ['9', 'outils'],
       ['2', 'pays : Vietnam et Québec'],
       ['6', 'couleurs, clair et sombre'],
     ],
-    points: ['Factures lues par l’IA', 'Budgets mensuels', 'Meilleur prix sur 3 mois', 'Conseiller d’achat'],
+    points: ['Factures et fiches de paie', 'Patrimoine : or, argent, placements', 'Budgets mensuels', 'Meilleur prix sur 3 mois'],
     langues: ['VI'],
     // Site avec serveur et comptes (inscription ouverte).
     // En local : node vi-khon/serveur.js ; en ligne : Render + Neon (voir vi-khon/MISE-EN-LIGNE.md).
