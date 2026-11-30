@@ -178,7 +178,7 @@ const CREATIONS = [
     nom: 'Galerine',
     accroche: 'Des fonds d’écran vivants, à toucher et à personnaliser',
     description:
-      'Sept fonds d’écran animés et calmes à télécharger gratuitement : un étang koï, un jardin zen avec une branche de sakura, une fenêtre de pluie, une prairie au vent, un ciel étoilé avec une aurore boréale, une lampe à lave et un feu de camp. Chacun cache un petit outil : liste de tâches, minuteur, bloc-notes, horloge, suivi d’habitudes, hydratation ou respiration guidée.',
+      'Sept fonds d’écran calmes à télécharger gratuitement, en images pour l’ordinateur (jusqu’en 4K) et le téléphone, ou en version animée : un étang koï, un jardin zen avec une branche de sakura, une fenêtre de pluie, une prairie au vent, un ciel étoilé avec une aurore boréale, une lampe à lave et un feu de camp. Chacun cache un petit outil : liste de tâches, minuteur, bloc-notes, horloge, suivi d’habitudes, hydratation ou respiration guidée.',
     emoji: '🌸',
     planete: ['#ffc6d9', '#c86b98', '#ffe3c4'],
     categories: ['Bien-être', 'Jeux'],
@@ -187,7 +187,7 @@ const CREATIONS = [
       ['7', 'outils cachés'],
       ['0 $', 'à télécharger'],
     ],
-    points: ['Ratisser, nourrir, dessiner dans la buée', 'Tâches, minuteur, habitudes', 'Couleurs et ambiances à choisir', 'Windows, Mac et navigateur'],
+    points: ['Images HD, 4K et téléphone', 'Version animée à toucher', 'Tâches, minuteur, habitudes', 'Windows, Mac, iPhone et Android'],
     langues: ['FR'],
     lien: '../galerine/',
     enLigne: 'https://nguyenlamha26-design.github.io/galerine/',
