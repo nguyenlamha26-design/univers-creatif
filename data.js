@@ -178,13 +178,13 @@ const CREATIONS = [
     nom: 'Galerine',
     accroche: 'Des fonds d’écran vivants, à toucher et à personnaliser',
     description:
-      'Sept fonds d’écran calmes à télécharger gratuitement, en images pour l’ordinateur (jusqu’en 4K) et le téléphone, ou en version animée : un étang koï, un jardin zen avec une branche de sakura, une fenêtre de pluie, une prairie au vent, un ciel étoilé avec une aurore boréale, une lampe à lave et un feu de camp. Chacun cache un petit outil : liste de tâches, minuteur, bloc-notes, horloge, suivi d’habitudes, hydratation ou respiration guidée. Et un atelier pour créer le sien : sa photo, un calendrier, ses tâches, un minuteur, une horloge et des pétales, de la neige ou des lucioles qui bougent.',
+      'Dix-sept fonds d’écran mignons et apaisants à télécharger gratuitement, en images pour l’ordinateur (jusqu’en 4K) et le téléphone, ou en version animée : une chambre lo-fi, un chat qui dort, une ruelle de Tokyo sous la pluie, le Fuji en fleurs, une ville au crépuscule, des méduses, un océan au couchant, un café sous la pluie, une campagne d’été, un ciel en barbe à papa, un étang koï, un jardin zen et d’autres. Chacun cache un petit outil : radio lo-fi composée en direct, kana japonais, humeur du jour, gratitude, lecture, objectifs, tâches, minuteur ou respiration guidée. Et un atelier pour créer le sien : sa photo, un calendrier, ses tâches, un minuteur, une horloge et des pétales, de la neige ou des lucioles qui bougent.',
     emoji: '🌸',
     planete: ['#ffc6d9', '#c86b98', '#ffe3c4'],
     categories: ['Bien-être', 'Jeux'],
     chiffres: [
-      ['7', 'fonds d’écran'],
-      ['7', 'outils cachés'],
+      ['17', 'fonds d’écran'],
+      ['17', 'outils cachés'],
       ['0 $', 'à télécharger'],
     ],
     points: ['Images HD, 4K et téléphone', 'Atelier : sa photo et ses outils', 'Version animée à toucher', 'Windows, Mac, iPhone et Android'],
