@@ -110,6 +110,25 @@ const CREATIONS = [
     enLigne: 'https://nguyenlamha26-design.github.io/le-ptit-glouton/',
   },
   {
+    id: 'glou-vadrouille',
+    nom: 'Glou en vadrouille',
+    accroche: 'Trouve ta prochaine destination de vacances',
+    description:
+      'Glou compare 40 destinations selon tes intérêts, ton budget, ton passeport et la saison : classement personnalisé, palmarès par thème, comparateur côte à côte et fiches détaillées (visa, budget, saisons, culture, plats à goûter). Photos Wikipédia, météo et taux de change en direct, un quiz pour se décider et un passeport de rêve à tamponner.',
+    emoji: '🧳',
+    planete: ['#8fd3ff', '#e8843a', '#f5c97a'],
+    categories: ['Voyage', 'Apprendre'],
+    chiffres: [
+      ['40', 'destinations'],
+      ['6', 'passeports'],
+      ['🌦️', 'données en direct'],
+    ],
+    points: ['Classement personnalisé', 'Visa selon le passeport', 'Météo et taux du jour', 'Quiz avec Glou'],
+    langues: ['FR'],
+    lien: '../glou-vadrouille/',
+    enLigne: 'https://nguyenlamha26-design.github.io/glou-en-vadrouille/',
+  },
+  {
     id: 'contes-pop-up',
     nom: 'Contes pop-up',
     accroche: 'Des livres qui s’ouvrent et se racontent',
