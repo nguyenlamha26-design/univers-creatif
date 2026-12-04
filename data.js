@@ -229,7 +229,7 @@ const CREATIONS = [
       ['0 $', 'à télécharger'],
     ],
     points: ['Images HD, 4K et téléphone', 'Atelier : modèles, photo, habitudes', 'Version animée à toucher', 'Windows, Mac, iPhone et Android'],
-    langues: ['FR'],
+    langues: ['FR', 'EN'],
     lien: '../galerine/',
     enLigne: 'https://nguyenlamha26-design.github.io/galerine/',
   },
