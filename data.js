@@ -233,6 +233,25 @@ const CREATIONS = [
     lien: '../galerine/',
     enLigne: 'https://nguyenlamha26-design.github.io/galerine/',
   },
+  {
+    id: 'entrevo',
+    nom: 'Entrevo',
+    accroche: 'Le simulateur d’entretien d’embauche',
+    description:
+      'Assieds-toi face à un recruteur virtuel et réponds à ses questions : 35 scénarios classés en 10 domaines (santé, technologies, vente, restauration, éducation, métiers, gestion, premier emploi…), par niveau et type d’entretien. Chaque réponse est analysée (structure STAR, exemples, chiffres, longueur, clarté) avec un conseil ciblé et un bilan à la fin. Aussi : 21 questions fréquentes avec guide de réponse et exemple, des guides pratiques, et un atelier pour préparer son CV, sa lettre de présentation et ses papiers. En français, anglais et vietnamien, thème clair ou sombre.',
+    emoji: '💼',
+    planete: ['#a5b4fc', '#ec4899', '#5eead4'],
+    categories: ['Apprendre', 'Emploi'],
+    chiffres: [
+      ['35', 'scénarios'],
+      ['21', 'questions fréquentes'],
+      ['3', 'langues'],
+    ],
+    points: ['Recruteurs animés', 'Analyse de chaque réponse', 'Atelier CV et lettre', 'Recherche rapide (Ctrl K)'],
+    langues: ['FR', 'EN', 'VI'],
+    lien: '../entrevo/',
+    enLigne: 'https://nguyenlamha26-design.github.io/entrevo/',
+  },
 ];
 
 const VIDEOS = [
