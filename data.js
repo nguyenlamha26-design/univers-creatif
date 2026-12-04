@@ -211,6 +211,7 @@ const CREATIONS = [
     // Site avec serveur (bouteilles partagées entre visiteurs).
     // En local : node bien-xanh/serveur.js ; en ligne : Render + Neon, comme Ví Khôn.
     lien: 'http://localhost:8776',
+    enLigne: 'https://mer-bleue-apaisante.onrender.com',
     garder: ['accroche'],
   },
   {
