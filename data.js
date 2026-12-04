@@ -252,6 +252,26 @@ const CREATIONS = [
     lien: '../entrevo/',
     enLigne: 'https://nguyenlamha26-design.github.io/entrevo/',
   },
+  {
+    id: 'mosaico',
+    nom: 'Mosaico',
+    accroche: 'Apprendre l’espagnol en français et en anglais',
+    description:
+      'Un site pour apprendre l’espagnol du niveau A1 au C1, avec le français ou l’anglais comme langue d’appui. 31 leçons illustrées avec quiz, un conjugueur de 159 verbes sur 11 temps avec les irrégularités en couleur et des exercices, 366 mots en 18 thèmes à apprendre en six jeux (cartes, quiz, memory, pendu, dictée, écoute), et une lecture du jour : 18 articles et histoires sur les pays hispanophones, avec les notes de vocabulaire à côté du texte. Aussi : les fiches de 21 pays, 13 conversations à jouer (café à Madrid, hôtel à Buenos Aires, médecin à Quito, entretien à Montevideo…), un test de niveau et le suivi des progrès, en verre dépoli, thème clair ou sombre.',
+    emoji: '🧩',
+    planete: ['#f2a516', '#e8553d', '#0fa3a3'],
+    categories: ['Apprendre', 'Voyage'],
+    chiffres: [
+      ['31', 'leçons'],
+      ['159', 'verbes'],
+      ['21', 'pays'],
+    ],
+    points: ['Conjugueur avec exercices', 'Vocabulaire en jeux', 'Lecture du jour annotée', 'Conversations à jouer', 'Progrès sauvegardés sur le compte Claude'],
+    langues: ['FR', 'EN'],
+    lien: '../mosaico/',
+    // Publié comme page claude.ai : visible par les personnes avec qui elle est partagée.
+    enLigne: 'https://claude.ai/artifact/JWt2ZqhzHta7MDSXDPninr',
+  },
 ];
 
 const VIDEOS = [
