@@ -193,6 +193,27 @@ const CREATIONS = [
     garder: ['accroche'],
   },
   {
+    id: 'bien-xanh',
+    nom: 'Mer Bleue Apaisante',
+    accroche: 'Confier sa peine à une bouteille à la mer',
+    description:
+      'Un lieu anonyme pour déposer ce qu’on n’ose dire à personne : on écrit sa peine dans une bouteille et on la jette à la mer, ou on repêche au hasard la bouteille d’un inconnu pour lui renvoyer quelques mots doux. Sans compte, sans nom, sans adresse IP enregistrée ; les réponses reviennent dans « Mes bouteilles » grâce à une clé gardée par le navigateur. Bruit des vagues apaisant créé en direct, et un ciel qui change de couleur selon la vraie position du soleil au Québec : aube, midi, coucher et nuit étoilée.',
+    emoji: '🍾',
+    planete: ['#7fd6e8', '#1f4f8f', '#ffd9aa'],
+    categories: ['Bien-être'],
+    chiffres: [
+      ['100 %', 'anonyme'],
+      ['🌊', 'vagues en direct'],
+      ['🌅', 'ciel à l’heure du Québec'],
+    ],
+    points: ['Bouteilles à la mer', 'Mots de réconfort', 'Bruit des vagues', 'Ressources d’aide 24/7'],
+    langues: ['FR'],
+    // Site avec serveur (bouteilles partagées entre visiteurs).
+    // En local : node bien-xanh/serveur.js ; en ligne : Render + Neon, comme Ví Khôn.
+    lien: 'http://localhost:8776',
+    garder: ['accroche'],
+  },
+  {
     id: 'galerine',
     nom: 'Galerine',
     accroche: 'Des fonds d’écran vivants, à toucher et à personnaliser',
