@@ -257,16 +257,16 @@ const CREATIONS = [
     nom: 'AppreÑOL',
     accroche: 'Apprendre l’espagnol en français et en anglais',
     description:
-      'Un site pour apprendre l’espagnol du niveau A1 au C1, avec le français ou l’anglais comme langue d’appui. 46 leçons illustrées avec quiz et 10 exercices de fin de leçon (textes à trous, phrases à remettre en ordre, traductions), un conjugueur de 159 verbes sur 11 temps, plus de 2 500 mots en 92 thèmes (environ 500 par niveau) à apprendre en six jeux, et une lecture du jour parmi 30 articles et histoires annotés. Aussi : 28 conversations à jouer, en choisissant ses réponses ou en écrivant et parlant librement (Claude joue le personnage sur claude.ai), les fiches de 21 pays, un test de niveau et le suivi des progrès, en verre dépoli, thème clair ou sombre.',
+      'Un site pour apprendre l’espagnol du niveau A1 au C1, avec le français ou l’anglais comme langue d’appui. 56 leçons illustrées avec quiz et 10 exercices de fin de leçon (textes à trous, phrases à remettre en ordre, traductions), un conjugueur de 159 verbes sur 11 temps, plus de 3 500 mots en 121 thèmes (environ 700 par niveau) à apprendre en six jeux, et une lecture du jour parmi 30 articles et histoires annotés. Aussi : 38 conversations à jouer, en choisissant ses réponses ou en écrivant et parlant librement (Claude joue le personnage sur claude.ai), les fiches de 21 pays, un test de niveau et le suivi des progrès, en verre dépoli, thème clair ou sombre.',
     emoji: '🧩',
     planete: ['#f2a516', '#e8553d', '#0fa3a3'],
     categories: ['Apprendre', 'Voyage'],
     chiffres: [
-      ['46', 'leçons'],
+      ['56', 'leçons'],
       ['159', 'verbes'],
-      ['2 500+', 'mots'],
+      ['3 500+', 'mots'],
     ],
-    points: ['Conjugueur avec exercices', 'Vocabulaire en jeux', 'Lecture du jour annotée', 'Exercices en fin de leçon', '28 conversations, réponses libres ou au choix', 'Progrès sauvegardés sur le compte Claude'],
+    points: ['Conjugueur avec exercices', 'Vocabulaire en jeux', 'Lecture du jour annotée', 'Exercices en fin de leçon', '38 conversations, réponses libres ou au choix', 'Progrès sauvegardés sur le compte Claude'],
     langues: ['FR', 'EN'],
     lien: '../mosaico/',
     // Publié comme page claude.ai : visible par les personnes avec qui elle est partagée.
