@@ -133,13 +133,13 @@ const CREATIONS = [
     nom: 'Contes pop-up',
     accroche: 'Des livres qui s’ouvrent et se racontent',
     description:
-      'Dix contes et légendes en livres pop-up animés : Cendrillon, Blanche-Neige, La Belle et la Bête, La Petite Sirène, Aladin, et cinq légendes du Vietnam (Cây khế, Tấm Cám, Sơn Tinh Thủy Tinh, Thánh Gióng, Sự tích trầu cau). On tourne les pages, on touche le décor pour l’animer et une voix lit l’histoire.',
+      'Vingt contes et légendes en livres pop-up animés : Cendrillon, Blanche-Neige, La Belle et la Bête, La Petite Sirène, Aladin, le Petit Chaperon rouge, les Trois Petits Cochons, Hansel et Gretel, le Chat botté, Raiponce, et dix légendes du Vietnam (Cây khế, Tấm Cám, Sơn Tinh Thủy Tinh, Thánh Gióng, Hồ Gươm, Con Rồng cháu Tiên, Chú Cuội…). On tourne les pages, on touche le décor pour l’animer et une voix lit l’histoire.',
     emoji: '📖',
     planete: ['#9fe0b8', '#2f6b4a', '#f6c454'],
     categories: ['Récits', 'Apprendre'],
     chiffres: [
-      ['10', 'contes'],
-      ['50', 'scènes animées'],
+      ['20', 'contes'],
+      ['100', 'scènes animées'],
       ['3', 'langues lues à voix haute'],
     ],
     points: ['Livres pop-up en 3D', 'Lecture à voix haute', 'Lecture continue', 'Pistes pour raconter'],
@@ -269,8 +269,7 @@ const CREATIONS = [
     points: ['Conjugueur avec exercices', 'Vocabulaire en jeux', 'Lecture du jour annotée', 'Exercices en fin de leçon', '38 conversations, réponses libres ou au choix', 'Progrès sauvegardés sur le compte Claude'],
     langues: ['FR', 'EN'],
     lien: '../mosaico/',
-    // Publié comme page claude.ai : visible par les personnes avec qui elle est partagée.
-    enLigne: 'https://claude.ai/artifact/JWt2ZqhzHta7MDSXDPninr',
+    // Publié comme page claude.ai : visible par les personnes avec qui elle est partagée.    enLigne: 'https://claude.ai/artifact/JWt2ZqhzHta7MDSXDPninr',
   },
 ];
 
