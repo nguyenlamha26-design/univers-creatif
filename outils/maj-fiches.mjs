@@ -64,8 +64,12 @@ async function lirePage(url) {
 
 const sortie = { majLe: new Date().toISOString(), fiches: {}, nouvelles: [] };
 
+// Pages dont le titre et la description sont ceux de la plateforme, pas de la création
+// (ex. claude.ai affiche « Claude Artifact ») : on garde le texte de data.js.
+const generiques = /^https:\/\/([^/]+\.)?claude\.ai\//i;
+
 await Promise.all(
-  CREATIONS.filter((c) => c.enLigne).map(async (c) => {
+  CREATIONS.filter((c) => c.enLigne && !generiques.test(c.enLigne)).map(async (c) => {
     try {
       sortie.fiches[c.id] = lireFiche(await lirePage(c.enLigne));
       console.log(`✔ ${c.id}`, sortie.fiches[c.id]);
