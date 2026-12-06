@@ -269,7 +269,27 @@ const CREATIONS = [
     points: ['Conjugueur avec exercices', 'Vocabulaire en jeux', 'Lecture du jour annotée', 'Exercices en fin de leçon', '38 conversations, réponses libres ou au choix', 'Progrès sauvegardés sur le compte Claude'],
     langues: ['FR', 'EN'],
     lien: '../mosaico/',
-    // Publié comme page claude.ai : visible par les personnes avec qui elle est partagée.    enLigne: 'https://claude.ai/artifact/JWt2ZqhzHta7MDSXDPninr',
+    // Publié comme page claude.ai : visible par les personnes avec qui elle est partagée.
+    enLigne: 'https://claude.ai/artifact/JWt2ZqhzHta7MDSXDPninr',
+  },
+  {
+    id: 'quizzeria',
+    nom: 'Quizzeria',
+    accroche: 'Transforme tes cours en quiz',
+    description:
+      'Un site pour réviser : on colle son cours ou on dépose un PDF ou un fichier Word, et Quizzeria en tire un quiz. Sept types de questions (définitions, phrases à trous, dates et nombres, vrai ou faux, listes à citer, remettre dans l’ordre, association), en choix multiples, en réponse écrite ou en cartes mémoire. La correction est tolérante (juste, presque, faux : accents et fautes de frappe pardonnés), chaque réponse montre le passage du cours qui l’explique, et une question floue se signale, se corrige ou se retire en un clic. Aussi : modes entraînement, examen blanc avec minuteur et « à revoir », partage d’un quiz par lien, 16 méthodes pour réviser efficacement, un minuteur Pomodoro et un planning de révisions espacées. Comptes sur l’appareil ou accès libre en invité, en français, anglais et vietnamien, thème clair ou sombre et six palettes de couleurs.',
+    emoji: '🍕',
+    planete: ['#f6c453', '#e4572e', '#5b5bd6'],
+    categories: ['Apprendre'],
+    chiffres: [
+      ['7', 'types de questions'],
+      ['16', 'méthodes'],
+      ['3', 'langues'],
+    ],
+    points: ['PDF, Word ou texte collé', 'Correction tolérante et expliquée', 'Questions floues à signaler', 'Examen blanc et cartes mémoire', 'Méthodes, Pomodoro et planning'],
+    langues: ['FR', 'EN', 'VI'],
+    lien: '../quizzeria/',
+    enLigne: 'https://nguyenlamha26-design.github.io/quizzeria/',
   },
 ];
 
