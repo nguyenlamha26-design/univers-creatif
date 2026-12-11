@@ -14,10 +14,12 @@
 
   // ---- Mise à jour automatique : nom, accroche et description tels que publiés par chaque site
   //      (fiches.json, régénéré chaque heure par outils/maj-fiches.mjs). Sans ce fichier, data.js suffit.
+  let releve = null;
   try {
     const r = await fetch('fiches.json', { cache: 'no-cache' });
     if (r.ok) {
-      const { fiches = {}, nouvelles = [] } = await r.json();
+      const { fiches = {}, nouvelles = [], stats, majLe } = await r.json();
+      if (stats && Object.keys(stats).length) releve = { stats, majLe };
       for (const c of CREATIONS) {
         for (const [champ, valeur] of Object.entries(fiches[c.id] || {})) {
           if (valeur && !(c.garder || []).includes(champ)) c[champ] = valeur;
@@ -103,6 +105,73 @@
     });
     filtres.append(b);
   });
+
+  // ---- Tableau de bord : état et activité de chaque site (stats de fiches.json)
+  if (releve) {
+    const { stats, majLe } = releve;
+    const lignes = CREATIONS.filter((c) => stats[c.id]).map((c) => ({ c, s: stats[c.id] }));
+    const fmt = new Intl.NumberFormat('fr-CA');
+    const rel = new Intl.RelativeTimeFormat('fr', { numeric: 'auto' });
+    const dateLongue = (d) => new Date(d).toLocaleString('fr-CA', { dateStyle: 'long', timeStyle: 'short' });
+    const ilYa = (d) => {
+      const min = (new Date(d) - Date.now()) / 60_000;
+      if (min > -60) return rel.format(Math.round(min), 'minute');
+      if (min > -1440) return rel.format(Math.round(min / 60), 'hour');
+      if (min > -1440 * 45) return rel.format(Math.round(min / 1440), 'day');
+      return rel.format(Math.round(min / 43_200), 'month');
+    };
+    const duree = (ms) => (ms < 1000 ? `${fmt.format(ms)} ms` : `${fmt.format(Math.round(ms / 100) / 10)} s`);
+    const ETATS = {
+      'en-ligne': ['●', 'En ligne'],
+      'hors-ligne': ['✕', 'Hors ligne'],
+      inconnu: ['?', 'Non vérifiable'],
+    };
+
+    // Tuiles de synthèse
+    const verifies = lignes.filter(({ s }) => s.etat !== 'inconnu');
+    const enLigneN = verifies.filter(({ s }) => s.etat === 'en-ligne').length;
+    const temps = verifies.map(({ s }) => s.ms).filter((m) => m != null).sort((x, y) => x - y);
+    const mediane = temps.length ? temps[Math.floor((temps.length - 1) / 2)] : null;
+    const publics = lignes.filter(({ s }) => s.majTotal != null);
+    const somme = (k) => publics.reduce((t, { s }) => t + s[k], 0);
+    $('#stats-tuiles').innerHTML = [
+      ['Sites en ligne', `${enLigneN}<small> / ${verifies.length}</small>`],
+      ['Temps de réponse médian', mediane != null ? duree(mediane) : '—'],
+      ['Mises à jour ce mois-ci', fmt.format(somme('majMois'))],
+      ['Mises à jour depuis le début', fmt.format(somme('majTotal'))],
+    ].map(([lib, val]) => `<div class="tuile"><span>${lib}</span><strong>${val}</strong></div>`).join('');
+
+    // Une ligne par site ; la barre du temps de réponse est à l'échelle du plus lent
+    const max = Math.max(...temps, 1);
+    $('#stats-lignes').innerHTML = lignes.map(({ c, s }) => {
+      const [icone, libelle] = ETATS[s.etat] || ETATS.inconnu;
+      const etat = `<span class="etat ${s.etat}" title="${esc(s.erreur || `Réponse ${s.code}`)}"><i aria-hidden="true">${icone}</i>${libelle}</span>`;
+      const reponse = s.ms != null
+        ? `<div class="jauge" title="${esc(`${c.nom} : ${duree(s.ms)}${s.ms > 10_000 ? ' (le serveur se réveillait)' : ''}`)}"><span class="piste"><b style="width:${Math.max(3, (100 * s.ms) / max)}%"></b></span><span>${duree(s.ms)}</span></div>`
+        : '<span class="vide">—</span>';
+      const dispo = s.dispo != null
+        ? `<span title="${esc(`${s.historique.length} relevé${s.historique.length > 1 ? 's' : ''} depuis le ${dateLongue(s.depuis)}`)}">${fmt.format(s.dispo)} %</span>`
+        : '<span class="vide">—</span>';
+      const prive = '<span class="vide" title="Dépôt privé : activité non publique">privé</span>';
+      const maj = s.derniereMaj ? `<time datetime="${s.derniereMaj}" title="${esc(dateLongue(s.derniereMaj))}">${ilYa(s.derniereMaj)}</time>` : s.prive ? prive : '<span class="vide">—</span>';
+      const nb = (k) => (s[k] != null ? fmt.format(s[k]) : s.prive ? prive : '<span class="vide">—</span>');
+      const lien = lienDe(c);
+      return `<tr>
+        <th scope="row"><span class="pastille" style="--p:${c.planete?.[0] || '#ffd27a'}" aria-hidden="true"></span>${lien ? `<a href="${esc(lien)}" target="_blank" rel="noopener">${esc(c.nom)}</a>` : esc(c.nom)}</th>
+        <td>${etat}</td><td>${reponse}</td><td class="nombre">${dispo}</td><td>${maj}</td>
+        <td class="nombre">${nb('majMois')}</td><td class="nombre">${nb('majTotal')}</td>
+      </tr>`;
+    }).join('');
+
+    $('#stats-note').innerHTML =
+      `Dernier relevé : <time datetime="${majLe}">${esc(dateLongue(majLe))}</time> (${ilYa(majLe)}). ` +
+      'Une mise à jour = une modification enregistrée sur GitHub ; les dépôts privés ne sont pas comptés. ' +
+      'Le temps de réponse est mesuré depuis les serveurs de GitHub : un site hébergé sur Render peut mettre ' +
+      'plusieurs secondes à se réveiller.';
+    $('#stats').hidden = false;
+  } else {
+    document.querySelector('.barre a[href="#stats"]')?.remove();
+  }
 
   // ---- Vidéos
   const lecteur = $('#lecteur');

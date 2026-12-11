@@ -18,6 +18,7 @@
     <a class="marque" href="#accueil"><span class="marque-astre">🪐</span> Univers créatif</a>
     <nav>
       <a href="#creations">Créations</a>
+      <a href="#stats">Statistiques</a>
       <a href="#videos">Vidéos</a>
       <a href="#apropos">À propos</a>
     </nav>
@@ -39,6 +40,32 @@
       </div>
       <div class="filtres" id="filtres" role="toolbar" aria-label="Filtrer les créations"></div>
       <div class="grille" id="grille"></div>
+    </section>
+
+    <section id="stats" class="section" hidden>
+      <div class="section-tete">
+        <h2>Le tableau de bord</h2>
+        <p>L’état de chaque planète et son activité, relevés automatiquement chaque heure.</p>
+      </div>
+      <div class="stats-tuiles" id="stats-tuiles"></div>
+      <div class="stats-tableau">
+        <table>
+          <caption class="visuellement-cache">État et activité de chaque site</caption>
+          <thead>
+            <tr>
+              <th scope="col">Site</th>
+              <th scope="col">État</th>
+              <th scope="col">Temps de réponse</th>
+              <th scope="col" class="nombre">Disponibilité<br><span>7 derniers jours</span></th>
+              <th scope="col">Dernière mise à jour</th>
+              <th scope="col" class="nombre">Mises à jour<br><span>ce mois-ci</span></th>
+              <th scope="col" class="nombre">Mises à jour<br><span>depuis le début</span></th>
+            </tr>
+          </thead>
+          <tbody id="stats-lignes"></tbody>
+        </table>
+      </div>
+      <p class="stats-note" id="stats-note"></p>
     </section>
 
     <section id="videos" class="section">
