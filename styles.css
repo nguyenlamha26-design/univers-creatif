@@ -217,7 +217,7 @@ h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; margin: 
 .tuile strong { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 2rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .tuile small { font-size: 1.1rem; font-weight: 400; color: var(--pale); }
 .stats-tableau { overflow-x: auto; border: 1px solid var(--bord); border-radius: 16px; background: rgba(10, 9, 32, .5); }
-.stats-tableau table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 820px; }
+.stats-tableau table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 1000px; }
 .stats-tableau th, .stats-tableau td { padding: 12px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.07); white-space: nowrap; }
 .stats-tableau tbody tr:last-child > * { border-bottom: 0; }
 .stats-tableau tbody tr:hover { background: rgba(255,255,255,.04); }
@@ -240,3 +240,21 @@ h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; margin: 
 .jauge span { font-variant-numeric: tabular-nums; }
 .vide { color: var(--pale); }
 .stats-note { color: var(--pale); font-size: .85rem; line-height: 1.55; margin: 14px 4px 0; max-width: 860px; }
+
+/* Graphique des visites */
+.visites-graphe { position: relative; margin: 0 0 22px; padding: 18px 20px 14px; border: 1px solid var(--bord); border-radius: 16px; background: var(--verre); }
+.visites-graphe figcaption { color: var(--pale); font-size: .9rem; margin-bottom: 14px; }
+.barres { display: flex; align-items: flex-end; gap: 2px; height: 140px; border-bottom: 1px solid rgba(255,255,255,.28); }
+.barre-jour { flex: 1; height: 100%; display: flex; align-items: flex-end; padding: 0; border: 0; background: none; cursor: default; }
+.barre-jour:hover, .barre-jour:focus-visible { background: rgba(255,255,255,.06); outline: none; }
+.barre-jour b { display: block; width: 100%; border-radius: 4px 4px 0 0; background: var(--or); }
+.barre-jour.auj b { background: var(--corail); }
+.axe { display: flex; justify-content: space-between; color: var(--pale); font-size: .78rem; margin-top: 6px; }
+.infobulle {
+  position: absolute; top: 34px; transform: translateX(-50%); min-width: 170px; pointer-events: none; z-index: 2;
+  padding: 10px 12px; border-radius: 10px; border: 1px solid var(--bord); background: var(--nuit-2); font-size: .85rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+}
+.infobulle ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.infobulle li { display: flex; justify-content: space-between; gap: 14px; color: var(--pale); }
+.infobulle li b { color: var(--encre); font-weight: 600; }

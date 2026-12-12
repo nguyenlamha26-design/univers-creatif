@@ -48,12 +48,20 @@
         <p>L’état de chaque planète et son activité, relevés automatiquement chaque heure.</p>
       </div>
       <div class="stats-tuiles" id="stats-tuiles"></div>
+      <figure class="visites-graphe" id="visites-graphe" hidden>
+        <figcaption>Visites par jour, tous les sites, sur les 30 derniers jours</figcaption>
+        <div class="barres" id="visites-barres" role="img"></div>
+        <div class="axe" id="visites-axe" aria-hidden="true"></div>
+        <div class="infobulle" id="visites-bulle" hidden></div>
+      </figure>
       <div class="stats-tableau">
         <table>
           <caption class="visuellement-cache">État et activité de chaque site</caption>
           <thead>
             <tr>
               <th scope="col">Site</th>
+              <th scope="col" class="nombre col-visites">Visites<br><span>7 derniers jours</span></th>
+              <th scope="col" class="nombre col-visites">Visites<br><span>depuis le début</span></th>
               <th scope="col">État</th>
               <th scope="col">Temps de réponse</th>
               <th scope="col" class="nombre">Disponibilité<br><span>7 derniers jours</span></th>

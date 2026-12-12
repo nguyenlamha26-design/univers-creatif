@@ -15,6 +15,22 @@
   // ---- Mise à jour automatique : nom, accroche et description tels que publiés par chaque site
   //      (fiches.json, régénéré chaque heure par outils/maj-fiches.mjs). Sans ce fichier, data.js suffit.
   let releve = null;
+  // Visites (Supabase), chargées en parallèle ; null si le compteur n'est pas encore en place.
+  const chargerVisites = async () => {
+    const cfg = AUTO?.visites;
+    if (!cfg) return null;
+    const appel = (fn, corps) => fetch(`${cfg.url}/rest/v1/rpc/${fn}`, {
+      method: 'POST',
+      headers: { apikey: cfg.cle, 'Content-Type': 'application/json' },
+      body: JSON.stringify(corps),
+      signal: AbortSignal.timeout(8000),
+    }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
+    try {
+      const [parJour, totaux] = await Promise.all([appel('visites_par_jour', { nb_jours: 30 }), appel('visites_totales', {})]);
+      return { parJour, totaux };
+    } catch { return null; }
+  };
+  const visitesPromesse = chargerVisites();
   try {
     const r = await fetch('fiches.json', { cache: 'no-cache' });
     if (r.ok) {
@@ -127,6 +143,21 @@
       inconnu: ['?', 'Non vérifiable'],
     };
 
+    // Visites : par site (7 jours, total) et par jour (30 jours)
+    const visites = await visitesPromesse;
+    const jourLocal = (dt) => new Date(dt).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
+    const aujourdhui = jourLocal(Date.now());
+    const ilYaJours = (n) => jourLocal(Date.now() - n * 86_400_000);
+    const v7 = {}, vTotal = {}, vDepuis = {}, parJour = {};
+    if (visites) {
+      for (const { site, jour, visites: n } of visites.parJour) {
+        if (jour > ilYaJours(7)) v7[site] = (v7[site] || 0) + n;
+        (parJour[jour] ||= {})[site] = n;
+      }
+      for (const { site, visites: n, depuis } of visites.totaux) { vTotal[site] = n; vDepuis[site] = depuis; }
+    }
+    const somme30 = Object.values(parJour).reduce((t, j) => t + Object.values(j).reduce((x, y) => x + y, 0), 0);
+
     // Tuiles de synthèse
     const verifies = lignes.filter(({ s }) => s.etat !== 'inconnu');
     const enLigneN = verifies.filter(({ s }) => s.etat === 'en-ligne').length;
@@ -135,11 +166,12 @@
     const publics = lignes.filter(({ s }) => s.majTotal != null);
     const somme = (k) => publics.reduce((t, { s }) => t + s[k], 0);
     $('#stats-tuiles').innerHTML = [
+      visites ? ['Visites sur 30 jours', fmt.format(somme30)] : null,
       ['Sites en ligne', `${enLigneN}<small> / ${verifies.length}</small>`],
       ['Temps de réponse médian', mediane != null ? duree(mediane) : '—'],
       ['Mises à jour ce mois-ci', fmt.format(somme('majMois'))],
       ['Mises à jour depuis le début', fmt.format(somme('majTotal'))],
-    ].map(([lib, val]) => `<div class="tuile"><span>${lib}</span><strong>${val}</strong></div>`).join('');
+    ].filter(Boolean).map(([lib, val]) => `<div class="tuile"><span>${lib}</span><strong>${val}</strong></div>`).join('');
 
     // Une ligne par site ; la barre du temps de réponse est à l'échelle du plus lent
     const max = Math.max(...temps, 1);
@@ -158,12 +190,44 @@
       const lien = lienDe(c);
       return `<tr>
         <th scope="row"><span class="pastille" style="--p:${c.planete?.[0] || '#ffd27a'}" aria-hidden="true"></span>${lien ? `<a href="${esc(lien)}" target="_blank" rel="noopener">${esc(c.nom)}</a>` : esc(c.nom)}</th>
+        ${visites ? (/claude\.ai\//.test(c.enLigne || '') ? '<td class="nombre"><span class="vide" title="Claude ne permet pas d’ajouter un compteur">—</span></td><td class="nombre"><span class="vide">—</span></td>' : `<td class="nombre">${fmt.format(v7[c.id] || 0)}</td><td class="nombre"${vDepuis[c.id] ? ` title="depuis le ${esc(new Date(vDepuis[c.id] + 'T12:00').toLocaleDateString('fr-CA', { dateStyle: 'long' }))}"` : ''}>${fmt.format(vTotal[c.id] || 0)}</td>`) : ''}
         <td>${etat}</td><td>${reponse}</td><td class="nombre">${dispo}</td><td>${maj}</td>
         <td class="nombre">${nb('majMois')}</td><td class="nombre">${nb('majTotal')}</td>
       </tr>`;
     }).join('');
 
+    // Graphique : une barre par jour (30 jours), infobulle avec le détail par site
+    if (visites) {
+      const noms = Object.fromEntries(CREATIONS.map((c) => [c.id, c.nom]));
+      const jours = Array.from({ length: 30 }, (_, i) => ilYaJours(29 - i));
+      const totaux = jours.map((j) => Object.values(parJour[j] || {}).reduce((x, y) => x + y, 0));
+      const haut = Math.max(...totaux, 1);
+      const court = (j) => new Date(j + 'T12:00').toLocaleDateString('fr-CA', { day: 'numeric', month: 'short' });
+      const barres = $('#visites-barres');
+      barres.setAttribute('aria-label', `${fmt.format(somme30)} visites en 30 jours ; maximum ${fmt.format(haut)} en un jour.`);
+      barres.innerHTML = jours.map((j, i) => `<button type="button" class="barre-jour${j === aujourdhui ? ' auj' : ''}" data-i="${i}" aria-label="${esc(`${court(j)} : ${totaux[i]} visites`)}"><b style="height:${totaux[i] ? Math.max(2, (100 * totaux[i]) / haut) : 0}%"></b></button>`).join('');
+      $('#visites-axe').innerHTML = `<span>${court(jours[0])}</span><span>${Math.max(...totaux) ? `max ${fmt.format(haut)} / jour` : 'aucune visite pour l’instant'}</span><span>aujourd’hui</span>`;
+      const bulle = $('#visites-bulle');
+      const montrer = (bouton) => {
+        const i = Number(bouton.dataset.i), j = jours[i];
+        const detail = Object.entries(parJour[j] || {}).sort((x, y) => y[1] - x[1]).slice(0, 5)
+          .map(([s, n]) => `<li><span>${esc(noms[s] || s)}</span><b>${fmt.format(n)}</b></li>`).join('');
+        bulle.innerHTML = `<strong>${court(j)} · ${fmt.format(totaux[i])} visite${totaux[i] > 1 ? 's' : ''}</strong>${detail ? `<ul>${detail}</ul>` : ''}`;
+        bulle.hidden = false;
+        const g = $('#visites-graphe').getBoundingClientRect(), b = bouton.getBoundingClientRect();
+        bulle.style.left = `${Math.min(Math.max(b.left - g.left + b.width / 2, 90), g.width - 90)}px`;
+      };
+      barres.addEventListener('pointerover', (e) => e.target.closest('.barre-jour') && montrer(e.target.closest('.barre-jour')));
+      barres.addEventListener('focusin', (e) => e.target.closest('.barre-jour') && montrer(e.target.closest('.barre-jour')));
+      barres.addEventListener('pointerleave', () => { bulle.hidden = true; });
+      barres.addEventListener('focusout', () => { bulle.hidden = true; });
+      $('#visites-graphe').hidden = false;
+    } else {
+      document.querySelectorAll('.col-visites').forEach((th) => th.remove());
+    }
+
     $('#stats-note').innerHTML =
+      (visites ? 'Visites : une visite = une ouverture du site dans un onglet, sans cookie ni donnée personnelle ; chiffres en direct. ' : '') +
       `Dernier relevé : <time datetime="${majLe}">${esc(dateLongue(majLe))}</time> (${ilYa(majLe)}). ` +
       'Une mise à jour = une modification enregistrée sur GitHub ; les dépôts privés ne sont pas comptés. ' +
       'Le temps de réponse est mesuré depuis les serveurs de GitHub : un site hébergé sur Render peut mettre ' +
