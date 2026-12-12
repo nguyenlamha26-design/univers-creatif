@@ -116,12 +116,12 @@ const CREATIONS = [
     nom: 'Glou en vadrouille',
     accroche: 'Trouve ta prochaine destination de vacances',
     description:
-      'Glou compare 112 destinations, parmi les pays les plus visités au monde, selon tes intérêts, ton budget, ton passeport et la saison : classement personnalisé, palmarès par thème, comparateur côte à côte et fiches détaillées (visa, budget, saisons, ce qu’il faut faire et éviter sur place, eau du robinet, numéros d’urgence, plats à goûter). Photos Wikipédia, météo et taux de change en direct, un quiz pour se décider et un passeport de rêve à tamponner. En français, en anglais et en vietnamien.',
+      'Glou compare 162 destinations, parmi les pays les plus visités au monde, selon tes intérêts, ton budget, ton passeport et la saison : classement personnalisé, palmarès par thème, comparateur côte à côte et fiches détaillées (visa, budget, saisons, ce qu’il faut faire et éviter sur place, eau du robinet, numéros d’urgence, plats à goûter). Photos Wikipédia, météo et taux de change en direct, un quiz pour se décider et un passeport de rêve à tamponner. En français, en anglais et en vietnamien.',
     emoji: '🧳',
     planete: ['#8fd3ff', '#e8843a', '#f5c97a'],
     categories: ['Voyage', 'Apprendre'],
     chiffres: [
-      ['112', 'destinations'],
+      ['162', 'destinations'],
       ['490+', 'conseils à faire et à éviter'],
       ['🌦️', 'données en direct'],
     ],
