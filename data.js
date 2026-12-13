@@ -240,12 +240,12 @@ const CREATIONS = [
     nom: 'Entrevo',
     accroche: 'Le simulateur d’entretien d’embauche',
     description:
-      'Assieds-toi face à un recruteur virtuel et réponds à ses questions : 54 scénarios classés en 13 domaines (santé, technologies, vente, restauration, éducation, bénévolat, logistique, services publics, métiers, gestion, premier emploi…), par niveau et type d’entretien. Chaque réponse est analysée (structure STAR, exemples, chiffres, longueur, clarté) avec un conseil ciblé et un bilan à la fin. Aussi : 32 questions fréquentes avec guide de réponse et exemple, des guides pratiques, et un atelier pour préparer son CV, ses lettres (emploi, stage, bénévolat) et ses papiers, avec 12 guides de rédaction et leurs modèles. En français, anglais et vietnamien, thème clair ou sombre.',
+      'Assieds-toi face à un recruteur virtuel et réponds à ses questions : 86 scénarios classés en 16 domaines (santé, technologies, vente, restauration, éducation, bénévolat, logistique, services publics, environnement, culture et tourisme, beauté et sport, métiers, gestion, premier emploi…), par niveau et type d’entretien. Chaque réponse est analysée (structure STAR, exemples, chiffres, longueur, clarté) avec un conseil ciblé et un bilan à la fin. Aussi : 32 questions fréquentes avec guide de réponse et exemple, des guides pratiques, et un atelier pour préparer son CV, ses lettres (emploi, stage, bénévolat) et ses papiers, avec 12 guides de rédaction et leurs modèles. En français, anglais et vietnamien, thème clair ou sombre.',
     emoji: '💼',
     planete: ['#a5b4fc', '#ec4899', '#5eead4'],
     categories: ['Apprendre', 'Emploi'],
     chiffres: [
-      ['54', 'scénarios'],
+      ['86', 'scénarios'],
       ['32', 'questions fréquentes'],
       ['3', 'langues'],
     ],
