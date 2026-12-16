@@ -258,3 +258,25 @@ h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; margin: 
 .infobulle ul { list-style: none; margin: 6px 0 0; padding: 0; }
 .infobulle li { display: flex; justify-content: space-between; gap: 14px; color: var(--pale); }
 .infobulle li b { color: var(--encre); font-weight: 600; }
+
+/* Choix de la langue */
+.barre { gap: 16px; }
+.barre nav { margin-left: auto; }
+.langues-choix { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--bord); border-radius: 999px; background: var(--verre); }
+.langues-choix button {
+  font: inherit; font-size: .78rem; font-weight: 600; letter-spacing: .04em; cursor: pointer;
+  padding: 4px 9px; border: 0; border-radius: 999px; background: none; color: var(--pale);
+}
+.langues-choix button:hover { color: var(--encre); }
+.langues-choix button[aria-pressed="true"] { background: var(--or); color: var(--nuit); }
+.langues-choix button:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .barre { flex-wrap: wrap; row-gap: 10px; }
+  .barre nav { order: 3; width: 100%; margin-left: 0; justify-content: center; }
+  .langues-choix { margin-left: auto; }
+}
+@media (max-width: 420px) {
+  .barre { column-gap: 8px; }
+  .marque { font-size: 1rem; }
+  .langues-choix button { padding: 4px 6px; font-size: .72rem; }
+}

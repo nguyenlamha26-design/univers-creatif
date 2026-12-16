@@ -13,6 +13,8 @@
 //  heure par outils/maj-fiches.mjs. Les textes ci-dessous ne servent que de secours.
 //  Les nouveaux sites GitHub Pages du compte s'ajoutent seuls (sauf ceux d'AUTO.exclus) ;
 //  pour leur donner une planète, des couleurs et des catégories, ajoute-les ici.
+//  Langues : le site s'affiche en FR, EN, VI, ES. Après avoir changé un texte ici,
+//  ajoute sa traduction dans i18n.js (TEXTES), sinon il s'affiche tel quel dans les 4 langues.
 //  Ajouter une vidéo : ajouter une ligne dans VIDEOS (fichier dans /videos).
 //  Ces vidéos ne sont lues qu'en local : la salle de projection est masquée sur le
 //  site publié, sauf pour les vidéos qui ont une adresse enLigne: 'https://…'.

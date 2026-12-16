@@ -50,14 +50,46 @@
     }
   } catch { /* hors ligne ou fichier absent : on garde data.js */ }
 
+  // ---- Langue : textes de la page, des créations et choix de la langue (i18n.js)
+  document.documentElement.lang = LANGUE;
+  document.title = t('titre');
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t('metaDescription'));
+  document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-aria]').forEach((n) => n.setAttribute('aria-label', t(n.dataset.i18nAria)));
+  for (const c of CREATIONS) {
+    for (const champ of ['nom', 'accroche', 'description', 'avec']) if (c[champ]) c[champ] = tr(c[champ]);
+    c.categories = c.categories.map(tr);
+    c.points = c.points.map(tr);
+    c.chiffres = c.chiffres.map(([n, l]) => [n, tr(l)]);
+  }
+  VIDEOS.forEach((v) => { v.titre = tr(v.titre); });
+  const choix = $('#langues-choix');
+  choix.setAttribute('aria-label', t('langue'));
+  for (const [code, l] of Object.entries(LANGUES)) {
+    const b = el('button', null, l.court);
+    b.type = 'button';
+    b.lang = code;
+    b.title = l.nom;
+    b.setAttribute('aria-pressed', code === LANGUE);
+    b.addEventListener('click', () => {
+      if (code === LANGUE) return;
+      try { localStorage.setItem('univers-langue', code); sessionStorage.setItem('univers-defilement', String(scrollY)); } catch {}
+      const u = new URL(location.href);
+      u.searchParams.delete('lang');
+      location.replace(u);
+    });
+    choix.append(b);
+  }
+  try {
+    const y = sessionStorage.getItem('univers-defilement');
+    if (y) { sessionStorage.removeItem('univers-defilement'); requestAnimationFrame(() => scrollTo(0, Number(y))); }
+  } catch {}
+
   // ---- Textes généraux
-  $('#devise').textContent = CREATRICE.devise;
+  $('#devise').textContent = tr(CREATRICE.devise);
   $('#annee').textContent = new Date().getFullYear();
   $('#pied-nom').textContent = CREATRICE.nomComplet;
-  $('#apropos-texte').textContent =
-    `Je suis ${CREATRICE.nomComplet}, de ${CREATRICE.ville}. J’invente des jeux d’évasion, des simulateurs ` +
-    `d’entreprise, des sites pour aider les jeunes à choisir leurs études et des mondes immersifs qui racontent ` +
-    `des histoires. Cet univers rassemble toutes mes créations en un seul endroit : bonne exploration !`;
+  $('#apropos-texte').textContent = t('apropos.texte', CREATRICE.nomComplet, tr(CREATRICE.ville));
 
   const videos = VIDEOS.filter((v) => enLocal || v.enLigne);
   if (!videos.length) {
@@ -67,9 +99,9 @@
 
   const langues = new Set(CREATIONS.flatMap((c) => c.langues));
   $('#hero-chiffres').innerHTML = [
-    [CREATIONS.length, CREATIONS.length > 1 ? 'créations' : 'création'],
-    videos.length ? [videos.length, 'vidéos'] : null,
-    [langues.size, 'langues'],
+    [CREATIONS.length, t('hero.creations', CREATIONS.length)],
+    videos.length ? [videos.length, t('hero.videos')] : null,
+    [langues.size, t('hero.langues')],
   ].filter(Boolean).map(([n, t]) => `<div><strong>${n}</strong><span>${t}</span></div>`).join('');
 
   // ---- Cartes-planètes
@@ -98,25 +130,26 @@
         ${c.avec ? `<p class="avec">${esc(c.avec)}</p>` : ''}
         <div class="langues">${c.langues.map((l) => `<span>${l}</span>`).join('')}</div>
         ${c.prive && !enLocal && !c.enLigne
-          ? '<span class="explorer prive" title="Réservé aux membres de l’exécutif">🔒 Accès réservé</span>'
+          ? `<span class="explorer prive" title="${esc(t('carte.priveTitre'))}">${t('carte.prive')}</span>`
           : !enLocal && !c.enLigne && /^https?:\/\/localhost/.test(c.lien)
-          ? '<span class="explorer prive" title="Ce site n’est pas encore publié">🛠️ Bientôt en ligne</span>'
-          : `<a class="explorer" href="${esc(lienDe(c))}"${cible}>Explorer ${externe ? '↗' : '→'}</a>`}
+          ? `<span class="explorer prive" title="${esc(t('carte.bientotTitre'))}">${t('carte.bientot')}</span>`
+          : `<a class="explorer" href="${esc(lienDe(c))}"${cible}>${t('carte.explorer')} ${externe ? '↗' : '→'}</a>`}
       </div>`;
     grille.append(carte);
   });
 
   // ---- Filtres
-  const categories = ['Tout', ...new Set(CREATIONS.flatMap((c) => c.categories))];
+  const tout = t('filtres.tout');
+  const categories = [tout, ...new Set(CREATIONS.flatMap((c) => c.categories))];
   const filtres = $('#filtres');
   categories.forEach((cat) => {
     const b = el('button', null, esc(cat));
     b.type = 'button';
-    b.setAttribute('aria-pressed', cat === 'Tout');
+    b.setAttribute('aria-pressed', cat === tout);
     b.addEventListener('click', () => {
       filtres.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
       grille.querySelectorAll('.carte').forEach((carte) => {
-        carte.classList.toggle('cachee', cat !== 'Tout' && !carte.dataset.categories.split('|').includes(cat));
+        carte.classList.toggle('cachee', cat !== tout && !carte.dataset.categories.split('|').includes(cat));
       });
     });
     filtres.append(b);
@@ -126,9 +159,9 @@
   if (releve) {
     const { stats, majLe } = releve;
     const lignes = CREATIONS.filter((c) => stats[c.id]).map((c) => ({ c, s: stats[c.id] }));
-    const fmt = new Intl.NumberFormat('fr-CA');
-    const rel = new Intl.RelativeTimeFormat('fr', { numeric: 'auto' });
-    const dateLongue = (d) => new Date(d).toLocaleString('fr-CA', { dateStyle: 'long', timeStyle: 'short' });
+    const fmt = new Intl.NumberFormat(LOCALE);
+    const rel = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'auto' });
+    const dateLongue = (d) => new Date(d).toLocaleString(LOCALE, { dateStyle: 'long', timeStyle: 'short' });
     const ilYa = (d) => {
       const min = (new Date(d) - Date.now()) / 60_000;
       if (min > -60) return rel.format(Math.round(min), 'minute');
@@ -137,10 +170,19 @@
       return rel.format(Math.round(min / 43_200), 'month');
     };
     const duree = (ms) => (ms < 1000 ? `${fmt.format(ms)} ms` : `${fmt.format(Math.round(ms / 100) / 10)} s`);
+    // Messages d'erreur écrits en français par outils/maj-fiches.mjs
+    const erreur = (s) => {
+      if (!s.erreur) return '';
+      if (/Claude/.test(s.erreur)) return t('erreur.claude');
+      if (/90 s/.test(s.erreur)) return t('erreur.delai');
+      if (/injoignable/.test(s.erreur)) return t('erreur.injoignable');
+      const code = s.erreur.match(/\d+/);
+      return code ? t('erreur.code', code[0]) : s.erreur;
+    };
     const ETATS = {
-      'en-ligne': ['●', 'En ligne'],
-      'hors-ligne': ['✕', 'Hors ligne'],
-      inconnu: ['?', 'Non vérifiable'],
+      'en-ligne': ['●', t('etat.en-ligne')],
+      'hors-ligne': ['✕', t('etat.hors-ligne')],
+      inconnu: ['?', t('etat.inconnu')],
     };
 
     // Visites : par site (7 jours, total) et par jour (30 jours)
@@ -166,31 +208,31 @@
     const publics = lignes.filter(({ s }) => s.majTotal != null);
     const somme = (k) => publics.reduce((t, { s }) => t + s[k], 0);
     $('#stats-tuiles').innerHTML = [
-      visites ? ['Visites sur 30 jours', fmt.format(somme30)] : null,
-      ['Sites en ligne', `${enLigneN}<small> / ${verifies.length}</small>`],
-      ['Temps de réponse médian', mediane != null ? duree(mediane) : '—'],
-      ['Mises à jour ce mois-ci', fmt.format(somme('majMois'))],
-      ['Mises à jour depuis le début', fmt.format(somme('majTotal'))],
+      visites ? [t('tuile.visites30'), fmt.format(somme30)] : null,
+      [t('tuile.enLigne'), `${enLigneN}<small> / ${verifies.length}</small>`],
+      [t('tuile.mediane'), mediane != null ? duree(mediane) : '—'],
+      [t('tuile.majMois'), fmt.format(somme('majMois'))],
+      [t('tuile.majTotal'), fmt.format(somme('majTotal'))],
     ].filter(Boolean).map(([lib, val]) => `<div class="tuile"><span>${lib}</span><strong>${val}</strong></div>`).join('');
 
     // Une ligne par site ; la barre du temps de réponse est à l'échelle du plus lent
     const max = Math.max(...temps, 1);
     $('#stats-lignes').innerHTML = lignes.map(({ c, s }) => {
       const [icone, libelle] = ETATS[s.etat] || ETATS.inconnu;
-      const etat = `<span class="etat ${s.etat}" title="${esc(s.erreur || `Réponse ${s.code}`)}"><i aria-hidden="true">${icone}</i>${libelle}</span>`;
+      const etat = `<span class="etat ${s.etat}" title="${esc(erreur(s) || t('info.reponse', s.code))}"><i aria-hidden="true">${icone}</i>${libelle}</span>`;
       const reponse = s.ms != null
-        ? `<div class="jauge" title="${esc(`${c.nom} : ${duree(s.ms)}${s.ms > 10_000 ? ' (le serveur se réveillait)' : ''}`)}"><span class="piste"><b style="width:${Math.max(3, (100 * s.ms) / max)}%"></b></span><span>${duree(s.ms)}</span></div>`
+        ? `<div class="jauge" title="${esc(`${c.nom} : ${duree(s.ms)}${s.ms > 10_000 ? t('info.reveil') : ''}`)}"><span class="piste"><b style="width:${Math.max(3, (100 * s.ms) / max)}%"></b></span><span>${duree(s.ms)}</span></div>`
         : '<span class="vide">—</span>';
       const dispo = s.dispo != null
-        ? `<span title="${esc(`${s.historique.length} relevé${s.historique.length > 1 ? 's' : ''} depuis le ${dateLongue(s.depuis)}`)}">${fmt.format(s.dispo)} %</span>`
+        ? `<span title="${esc(t('info.releves', s.historique.length, dateLongue(s.depuis)))}">${fmt.format(s.dispo)} %</span>`
         : '<span class="vide">—</span>';
-      const prive = '<span class="vide" title="Dépôt privé : activité non publique">privé</span>';
+      const prive = `<span class="vide" title="${esc(t('info.priveTitre'))}">${t('info.prive')}</span>`;
       const maj = s.derniereMaj ? `<time datetime="${s.derniereMaj}" title="${esc(dateLongue(s.derniereMaj))}">${ilYa(s.derniereMaj)}</time>` : s.prive ? prive : '<span class="vide">—</span>';
       const nb = (k) => (s[k] != null ? fmt.format(s[k]) : s.prive ? prive : '<span class="vide">—</span>');
       const lien = lienDe(c);
       return `<tr>
         <th scope="row"><span class="pastille" style="--p:${c.planete?.[0] || '#ffd27a'}" aria-hidden="true"></span>${lien ? `<a href="${esc(lien)}" target="_blank" rel="noopener">${esc(c.nom)}</a>` : esc(c.nom)}</th>
-        ${visites ? (/claude\.ai\//.test(c.enLigne || '') ? '<td class="nombre"><span class="vide" title="Claude ne permet pas d’ajouter un compteur">—</span></td><td class="nombre"><span class="vide">—</span></td>' : `<td class="nombre">${fmt.format(v7[c.id] || 0)}</td><td class="nombre"${vDepuis[c.id] ? ` title="depuis le ${esc(new Date(vDepuis[c.id] + 'T12:00').toLocaleDateString('fr-CA', { dateStyle: 'long' }))}"` : ''}>${fmt.format(vTotal[c.id] || 0)}</td>`) : ''}
+        ${visites ? (/claude\.ai\//.test(c.enLigne || '') ? `<td class="nombre"><span class="vide" title="${esc(t('info.sansCompteur'))}">—</span></td><td class="nombre"><span class="vide">—</span></td>` : `<td class="nombre">${fmt.format(v7[c.id] || 0)}</td><td class="nombre"${vDepuis[c.id] ? ` title="${esc(t('info.depuis', new Date(vDepuis[c.id] + 'T12:00').toLocaleDateString(LOCALE, { dateStyle: 'long' })))}"` : ''}>${fmt.format(vTotal[c.id] || 0)}</td>`) : ''}
         <td>${etat}</td><td>${reponse}</td><td class="nombre">${dispo}</td><td>${maj}</td>
         <td class="nombre">${nb('majMois')}</td><td class="nombre">${nb('majTotal')}</td>
       </tr>`;
@@ -202,17 +244,17 @@
       const jours = Array.from({ length: 30 }, (_, i) => ilYaJours(29 - i));
       const totaux = jours.map((j) => Object.values(parJour[j] || {}).reduce((x, y) => x + y, 0));
       const haut = Math.max(...totaux, 1);
-      const court = (j) => new Date(j + 'T12:00').toLocaleDateString('fr-CA', { day: 'numeric', month: 'short' });
+      const court = (j) => new Date(j + 'T12:00').toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' });
       const barres = $('#visites-barres');
-      barres.setAttribute('aria-label', `${fmt.format(somme30)} visites en 30 jours ; maximum ${fmt.format(haut)} en un jour.`);
-      barres.innerHTML = jours.map((j, i) => `<button type="button" class="barre-jour${j === aujourdhui ? ' auj' : ''}" data-i="${i}" aria-label="${esc(`${court(j)} : ${totaux[i]} visites`)}"><b style="height:${totaux[i] ? Math.max(2, (100 * totaux[i]) / haut) : 0}%"></b></button>`).join('');
-      $('#visites-axe').innerHTML = `<span>${court(jours[0])}</span><span>${Math.max(...totaux) ? `max ${fmt.format(haut)} / jour` : 'aucune visite pour l’instant'}</span><span>aujourd’hui</span>`;
+      barres.setAttribute('aria-label', t('graphe.aria', fmt.format(somme30), fmt.format(haut)));
+      barres.innerHTML = jours.map((j, i) => `<button type="button" class="barre-jour${j === aujourdhui ? ' auj' : ''}" data-i="${i}" aria-label="${esc(`${court(j)} : ${t('graphe.visites', fmt.format(totaux[i]))}`)}"><b style="height:${totaux[i] ? Math.max(2, (100 * totaux[i]) / haut) : 0}%"></b></button>`).join('');
+      $('#visites-axe').innerHTML = `<span>${court(jours[0])}</span><span>${Math.max(...totaux) ? t('graphe.max', fmt.format(haut)) : t('graphe.vide')}</span><span>${t('graphe.aujourdhui')}</span>`;
       const bulle = $('#visites-bulle');
       const montrer = (bouton) => {
         const i = Number(bouton.dataset.i), j = jours[i];
         const detail = Object.entries(parJour[j] || {}).sort((x, y) => y[1] - x[1]).slice(0, 5)
           .map(([s, n]) => `<li><span>${esc(noms[s] || s)}</span><b>${fmt.format(n)}</b></li>`).join('');
-        bulle.innerHTML = `<strong>${court(j)} · ${fmt.format(totaux[i])} visite${totaux[i] > 1 ? 's' : ''}</strong>${detail ? `<ul>${detail}</ul>` : ''}`;
+        bulle.innerHTML = `<strong>${court(j)} · ${t('graphe.visites', fmt.format(totaux[i]))}</strong>${detail ? `<ul>${detail}</ul>` : ''}`;
         bulle.hidden = false;
         const g = $('#visites-graphe').getBoundingClientRect(), b = bouton.getBoundingClientRect();
         bulle.style.left = `${Math.min(Math.max(b.left - g.left + b.width / 2, 90), g.width - 90)}px`;
@@ -227,11 +269,9 @@
     }
 
     $('#stats-note').innerHTML =
-      (visites ? 'Visites : une visite = une ouverture du site dans un onglet, sans cookie ni donnée personnelle ; chiffres en direct. ' : '') +
-      `Dernier relevé : <time datetime="${majLe}">${esc(dateLongue(majLe))}</time> (${ilYa(majLe)}). ` +
-      'Une mise à jour = une modification enregistrée sur GitHub ; les dépôts privés ne sont pas comptés. ' +
-      'Le temps de réponse est mesuré depuis les serveurs de GitHub : un site hébergé sur Render peut mettre ' +
-      'plusieurs secondes à se réveiller.';
+      (visites ? esc(t('note.visites')) : '') +
+      t('note.releve', `<time datetime="${majLe}">${esc(dateLongue(majLe))}</time>`, ilYa(majLe)) +
+      esc(t('note.suite'));
     $('#stats').hidden = false;
   } else {
     document.querySelector('.barre a[href="#stats"]')?.remove();

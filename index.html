@@ -15,59 +15,60 @@
   <canvas id="ciel" aria-hidden="true"></canvas>
 
   <header class="barre">
-    <a class="marque" href="#accueil"><span class="marque-astre">🪐</span> Univers créatif</a>
+    <a class="marque" href="#accueil"><span class="marque-astre">🪐</span> <span data-i18n="marque">Univers créatif</span></a>
     <nav>
-      <a href="#creations">Créations</a>
-      <a href="#stats">Statistiques</a>
-      <a href="#videos">Vidéos</a>
-      <a href="#apropos">À propos</a>
+      <a href="#creations" data-i18n="nav.creations">Créations</a>
+      <a href="#stats" data-i18n="nav.stats">Statistiques</a>
+      <a href="#videos" data-i18n="nav.videos">Vidéos</a>
+      <a href="#apropos" data-i18n="nav.apropos">À propos</a>
     </nav>
+    <div class="langues-choix" id="langues-choix" role="group" aria-label="Langue"></div>
   </header>
 
   <main>
     <section id="accueil" class="hero">
-      <p class="sur-titre">Bienvenue dans l’</p>
-      <h1>Univers créatif<br><em>de Lam Ha</em></h1>
+      <p class="sur-titre" data-i18n="hero.sur">Bienvenue dans l’</p>
+      <h1><span data-i18n="hero.titre1">Univers créatif</span><br><em data-i18n="hero.titre2">de Lam Ha</em></h1>
       <p class="devise" id="devise"></p>
       <div class="hero-chiffres" id="hero-chiffres"></div>
-      <a class="bouton" href="#creations">Explorer les planètes ↓</a>
+      <a class="bouton" href="#creations" data-i18n="hero.bouton">Explorer les planètes ↓</a>
     </section>
 
     <section id="creations" class="section">
       <div class="section-tete">
-        <h2>Les planètes</h2>
-        <p>Chaque création est un petit monde. Choisis-en un et pars à l’aventure.</p>
+        <h2 data-i18n="creations.titre">Les planètes</h2>
+        <p data-i18n="creations.texte">Chaque création est un petit monde. Choisis-en un et pars à l’aventure.</p>
       </div>
-      <div class="filtres" id="filtres" role="toolbar" aria-label="Filtrer les créations"></div>
+      <div class="filtres" id="filtres" role="toolbar" aria-label="Filtrer les créations" data-i18n-aria="filtres.aria"></div>
       <div class="grille" id="grille"></div>
     </section>
 
     <section id="stats" class="section" hidden>
       <div class="section-tete">
-        <h2>Le tableau de bord</h2>
-        <p>L’état de chaque planète et son activité, relevés automatiquement chaque heure.</p>
+        <h2 data-i18n="stats.titre">Le tableau de bord</h2>
+        <p data-i18n="stats.texte">L’état de chaque planète et son activité, relevés automatiquement chaque heure.</p>
       </div>
       <div class="stats-tuiles" id="stats-tuiles"></div>
       <figure class="visites-graphe" id="visites-graphe" hidden>
-        <figcaption>Visites par jour, tous les sites, sur les 30 derniers jours</figcaption>
+        <figcaption data-i18n="graphe.titre">Visites par jour, tous les sites, sur les 30 derniers jours</figcaption>
         <div class="barres" id="visites-barres" role="img"></div>
         <div class="axe" id="visites-axe" aria-hidden="true"></div>
         <div class="infobulle" id="visites-bulle" hidden></div>
       </figure>
       <div class="stats-tableau">
         <table>
-          <caption class="visuellement-cache">État et activité de chaque site</caption>
+          <caption class="visuellement-cache" data-i18n="table.legende">État et activité de chaque site</caption>
           <thead>
             <tr>
-              <th scope="col">Site</th>
-              <th scope="col" class="nombre col-visites">Visites<br><span>7 derniers jours</span></th>
-              <th scope="col" class="nombre col-visites">Visites<br><span>depuis le début</span></th>
-              <th scope="col">État</th>
-              <th scope="col">Temps de réponse</th>
-              <th scope="col" class="nombre">Disponibilité<br><span>7 derniers jours</span></th>
-              <th scope="col">Dernière mise à jour</th>
-              <th scope="col" class="nombre">Mises à jour<br><span>ce mois-ci</span></th>
-              <th scope="col" class="nombre">Mises à jour<br><span>depuis le début</span></th>
+              <th scope="col" data-i18n="col.site">Site</th>
+              <th scope="col" class="nombre col-visites"><span data-i18n="col.visites">Visites</span><br><span data-i18n="col.7jours">7 derniers jours</span></th>
+              <th scope="col" class="nombre col-visites"><span data-i18n="col.visites">Visites</span><br><span data-i18n="col.debut">depuis le début</span></th>
+              <th scope="col" data-i18n="col.etat">État</th>
+              <th scope="col" data-i18n="col.reponse">Temps de réponse</th>
+              <th scope="col" class="nombre"><span data-i18n="col.dispo">Disponibilité</span><br><span data-i18n="col.7jours">7 derniers jours</span></th>
+              <th scope="col" data-i18n="col.derniereMaj">Dernière mise à jour</th>
+              <th scope="col" class="nombre"><span data-i18n="col.maj">Mises à jour</span><br><span data-i18n="col.mois">ce mois-ci</span></th>
+              <th scope="col" class="nombre"><span data-i18n="col.maj">Mises à jour</span><br><span data-i18n="col.debut">depuis le début</span></th>
             </tr>
           </thead>
           <tbody id="stats-lignes"></tbody>
@@ -78,8 +79,8 @@
 
     <section id="videos" class="section">
       <div class="section-tete">
-        <h2>La salle de projection</h2>
-        <p>Guides, promos et coulisses en vidéo.</p>
+        <h2 data-i18n="videos.titre">La salle de projection</h2>
+        <p data-i18n="videos.texte">Guides, promos et coulisses en vidéo.</p>
       </div>
       <div class="videos" id="liste-videos"></div>
     </section>
@@ -88,7 +89,7 @@
       <div class="apropos-carte">
         <div class="apropos-astre" aria-hidden="true">✦</div>
         <div>
-          <h2>À propos</h2>
+          <h2 data-i18n="apropos.titre">À propos</h2>
           <p id="apropos-texte"></p>
         </div>
       </div>
@@ -96,16 +97,17 @@
   </main>
 
   <footer class="pied">
-    <p>© <span id="annee"></span> <span id="pied-nom"></span> · Univers créatif</p>
+    <p>© <span id="annee"></span> <span id="pied-nom"></span> · <span data-i18n="marque">Univers créatif</span></p>
   </footer>
 
   <dialog id="lecteur" class="lecteur">
-    <button class="fermer" id="fermer-lecteur" aria-label="Fermer">✕</button>
+    <button class="fermer" id="fermer-lecteur" aria-label="Fermer" data-i18n-aria="fermer">✕</button>
     <h3 id="lecteur-titre"></h3>
     <video id="lecteur-video" controls playsinline></video>
   </dialog>
 
   <script src="data.js"></script>
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
