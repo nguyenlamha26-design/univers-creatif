@@ -261,16 +261,16 @@ const CREATIONS = [
     nom: 'AppreÑOL',
     accroche: 'Apprendre l’espagnol en français et en anglais',
     description:
-      'Un site pour apprendre l’espagnol du niveau A1 au C1, avec le français ou l’anglais comme langue d’appui. 66 leçons illustrées avec quiz et 17 à 18 exercices de fin de leçon (textes à trous, phrases à remettre en ordre, traductions), un conjugueur de 159 verbes sur 11 temps, plus de 11 000 mots en 432 thèmes (plus de 2 000 par niveau) à apprendre en six jeux, et une lecture du jour parmi 40 articles et histoires annotés. Une section Expressions présente 68 expressions espagnoles avec leur histoire (d’où vient « estar en Babia » ?) et 49 « phrasal verbs » espagnols, avec un quiz. Aussi : 68 conversations à jouer, en choisissant ses réponses ou en écrivant et parlant librement (Claude joue le personnage sur claude.ai), les fiches de 21 pays, un test de niveau et le suivi des progrès, en verre dépoli, thème clair ou sombre.',
+      'Un site pour apprendre l’espagnol du niveau A1 au C1, avec le français ou l’anglais comme langue d’appui. 66 leçons illustrées avec quiz et 17 à 18 exercices de fin de leçon (textes à trous, phrases à remettre en ordre, traductions), un conjugueur de 159 verbes sur 11 temps, plus de 12 000 mots en 494 thèmes à apprendre en six jeux, et une lecture du jour parmi 40 articles et histoires annotés. Une section Expressions présente 68 expressions espagnoles avec leur histoire (d’où vient « estar en Babia » ?) et 49 « phrasal verbs » espagnols, avec un quiz. Aussi : 78 conversations à jouer, en choisissant ses réponses ou en écrivant et parlant librement (Claude joue le personnage sur claude.ai), les fiches de 21 pays, un test de niveau et le suivi des progrès, en verre dépoli, thème clair ou sombre.',
     emoji: '🧩',
     planete: ['#f2a516', '#e8553d', '#0fa3a3'],
     categories: ['Apprendre', 'Voyage'],
     chiffres: [
       ['66', 'leçons'],
       ['159', 'verbes'],
-      ['11 000+', 'mots'],
+      ['12 000+', 'mots'],
     ],
-    points: ['Conjugueur avec exercices', 'Vocabulaire en jeux', 'Lecture du jour annotée', 'Expressions et leur histoire', 'Exercices en fin de leçon', '68 conversations, réponses libres ou au choix', 'Progrès sauvegardés sur le compte Claude'],
+    points: ['Conjugueur avec exercices', 'Vocabulaire en jeux', 'Lecture du jour annotée', 'Expressions et leur histoire', 'Exercices en fin de leçon', '78 conversations, réponses libres ou au choix', 'Progrès sauvegardés sur le compte Claude'],
     langues: ['FR', 'EN'],
     lien: '../mosaico/',
     // Publié comme page claude.ai : visible par les personnes avec qui elle est partagée.
