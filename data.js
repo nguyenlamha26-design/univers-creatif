@@ -319,12 +319,12 @@ const CREATIONS = [
     nom: 'SAGIO',
     accroche: 'Les grandes questions « Pourquoi ? »',
     description:
-      'Une encyclopédie des « pourquoi ? » dans l’esprit des « 10 vạn câu hỏi vì sao » : pourquoi le ciel est bleu, pourquoi les chats ronronnent, pourquoi la glace flotte… 1 060 questions en dix catégories (espace, Terre, météo, océans, animaux, plantes, corps humain, physique, chimie, technologie), expliquées simplement, chacune avec une petite animation qui montre la réponse, un fait étonnant et un lien vers la source (NASA, NOAA, Wikipédia). En verre dépoli, thème clair ou sombre, avec recherche, question au hasard et favoris.',
+      'Une encyclopédie des « pourquoi ? » dans l’esprit des « 10 vạn câu hỏi vì sao » : pourquoi le ciel est bleu, pourquoi les chats ronronnent, pourquoi la glace flotte… 1 560 questions en dix catégories (espace, Terre, météo, océans, animaux, plantes, corps humain, physique, chimie, technologie), expliquées simplement, chacune avec une petite animation qui montre la réponse, un fait étonnant et un lien vers la source (NASA, NOAA, Wikipédia). En verre dépoli, thème clair ou sombre, avec recherche, question au hasard et favoris.',
     emoji: '❓',
     planete: ['#a99bff', '#6d5cf5', '#ff9ccf'],
     categories: ['Apprendre'],
     chiffres: [
-      ['1 060', 'questions'],
+      ['1 560', 'questions'],
       ['10', 'catégories'],
       ['4', 'langues'],
     ],
