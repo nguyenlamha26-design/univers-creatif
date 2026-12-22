@@ -250,10 +250,10 @@ const TEXTES = [
 
   // Contes pop-up
   ['Des livres qui s’ouvrent et se racontent', 'Books that open up and tell their own story', 'Những cuốn sách tự mở ra và tự kể chuyện', 'Libros que se abren y se cuentan solos'],
-  ['Trente contes et légendes en livres animés qui se déplient, lus à voix haute en français, en anglais et en vietnamien.',
-    'Thirty tales and legends in animated pop-up books, read aloud in French, English and Vietnamese.',
-    'Ba mươi truyện cổ tích và truyền thuyết trong những cuốn sách hoạt hình tự mở ra, được đọc to bằng tiếng Pháp, tiếng Anh và tiếng Việt.',
-    'Treinta cuentos y leyendas en libros animados que se despliegan, leídos en voz alta en francés, inglés y vietnamita.'],
+  ['Quarante contes et légendes en livres animés qui se déplient, lus à voix haute en français, en anglais et en vietnamien.',
+    'Forty tales and legends in animated pop-up books, read aloud in French, English and Vietnamese.',
+    'Bốn mươi truyện cổ tích và truyền thuyết trong những cuốn sách hoạt hình tự mở ra, được đọc to bằng tiếng Pháp, tiếng Anh và tiếng Việt.',
+    'Cuarenta cuentos y leyendas en libros animados que se despliegan, leídos en voz alta en francés, inglés y vietnamita.'],
   ['contes', 'tales', 'truyện', 'cuentos'],
   ['scènes animées', 'animated scenes', 'cảnh hoạt hình', 'escenas animadas'],
   ['langues lues à voix haute', 'languages read aloud', 'ngôn ngữ đọc thành tiếng', 'idiomas leídos en voz alta'],

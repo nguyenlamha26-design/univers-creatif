@@ -137,13 +137,13 @@ const CREATIONS = [
     nom: 'Contes pop-up',
     accroche: 'Des livres qui s’ouvrent et se racontent',
     description:
-      'Trente contes et légendes en livres pop-up animés : Cendrillon, Blanche-Neige, le Petit Chaperon rouge, le Chat botté, la Belle au bois dormant, Jack et le haricot magique… et quinze légendes du Vietnam (Cây khế, Tấm Cám, Thánh Gióng, Hồ Gươm, Sọ Dừa, Thạch Sanh, Cóc kiện trời…). On tourne les pages, on touche le décor pour l’animer et une voix lit l’histoire.',
+      'Quarante contes et légendes en livres pop-up animés : Cendrillon, Blanche-Neige, le Petit Chaperon rouge, le Chat botté, la Belle au bois dormant, Jack et le haricot magique… et vingt légendes du Vietnam (Cây khế, Tấm Cám, Thánh Gióng, Hồ Gươm, Sọ Dừa, Thạch Sanh, Cóc kiện trời…). On tourne les pages, on touche le décor pour l’animer et une voix lit l’histoire.',
     emoji: '📖',
     planete: ['#9fe0b8', '#2f6b4a', '#f6c454'],
     categories: ['Récits', 'Apprendre'],
     chiffres: [
-      ['30', 'contes'],
-      ['150', 'scènes animées'],
+      ['40', 'contes'],
+      ['200', 'scènes animées'],
       ['3', 'langues lues à voix haute'],
     ],
     points: ['Livres pop-up en 3D', 'Lecture à voix haute', 'Lecture continue', 'Pistes pour raconter'],
