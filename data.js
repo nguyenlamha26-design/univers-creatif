@@ -29,7 +29,7 @@ const CREATRICE = {
 
 const AUTO = {
   compteGitHub: 'nguyenlamha26-design',
-  exclus: ['univers-creatif'],
+  exclus: ['univers-creatif', 'nguyenlamha26-design.github.io'], // le hub et la page racine qui y mène
   // Compteur de visites (Supabase) : voir compteur.js et outils/visites.sql. Clé publique, faite pour le navigateur.
   visites: { url: 'https://zcqrcxnudltzxeuuaidl.supabase.co', cle: 'sb_publishable_QkfPwvBMJ1iA__2I-u6hJg_0mdyRDll' },
 };
