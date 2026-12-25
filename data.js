@@ -338,13 +338,13 @@ const CREATIONS = [
     nom: 'BÓP POP',
     accroche: 'Jouets ASMR à écraser, éclater et craquer',
     description:
-      'Une étagère de jouets relaxants à toucher du bout des doigts : squishies qui remontent tout doucement, slimes à étirer, papier bulle, pop-it, clavier clic-clac, savon en cubes, billes d’eau et œufs surprise. De vrais sons enregistrés, des ambiances (pluie, mer, feu, ronron, forêt) et des images créées dans Blender. Jouable au doigt, à la souris ou au clavier, avec un mode mains libres et des bruits écrits, en français, anglais et vietnamien.',
+      'Une étagère de jouets relaxants à toucher du bout des doigts : squishies qui remontent tout doucement, slimes à étirer, papier bulle, pop-it, clavier clic-clac, savon en cubes, billes d’eau, œufs surprise, sable magique, crème fouettée, gelées à trancher et dominos. De vrais sons enregistrés, des ambiances (pluie, mer, feu, ronron, forêt) et des images créées dans Blender. Jouable au doigt, à la souris ou au clavier, avec un mode mains libres et des bruits écrits, en français, anglais et vietnamien.',
     emoji: '🫧',
     planete: ['#ff9ac8', '#ff4f8b', '#ffd84a'],
     categories: ['Bien-être', 'Jeux'],
     chiffres: [
-      ['8', 'jouets'],
-      ['40', 'modèles'],
+      ['12', 'jouets'],
+      ['55', 'modèles'],
       ['3', 'langues'],
     ],
     points: ['Squishies, slime et papier bulle', 'Vrais sons enregistrés', 'Cinq ambiances relaxantes', 'Mode mains libres', 'Jouable au clavier', 'Images créées dans Blender'],
