@@ -355,15 +355,15 @@ const CREATIONS = [
   {
     id: 'toot-lab',
     nom: 'TOOT LAB',
-    accroche: 'La science des pets, du repas au son',
+    accroche: 'La science des pets et des rots',
     description:
-      'Un simulateur de pets qui explique la digestion. On donne à manger à Pip (haricots, œuf, boisson gazeuse, piment… dix-huit aliments), on suit le repas organe par organe par une fenêtre dans son ventre, puis on règle le muscle et la poussée pour laisser sortir le gaz. Chaque repas donne un son différent, calculé en direct, et une fiche explique la hauteur, le volume, la durée, la texture, l’odeur et la composition du gaz. Images créées dans Blender, bruits écrits à l’écran, jouable au clavier. En anglais.',
+      'Un simulateur de pets et de rots qui explique la digestion. On donne à manger à Pip (haricots, durian, phở, eau pétillante… trente-six aliments), on suit le repas organe par organe par une fenêtre dans son ventre, puis on règle le muscle et la poussée pour laisser sortir le gaz. Chaque repas donne un son différent, calculé en direct, et une fiche explique la hauteur, le volume, la durée, la texture, l’odeur et la composition du gaz. Images créées dans Blender, bruits écrits à l’écran, jouable au clavier. En anglais.',
     emoji: '💨',
     planete: ['#ffd257', '#ffab2e', '#ff6f9d'],
     categories: ['Apprendre', 'Jeux'],
     chiffres: [
-      ['18', 'aliments'],
-      ['8', 'sortes de pets'],
+      ['36', 'aliments'],
+      ['26', 'sortes de sons'],
       ['6', 'étapes de digestion'],
     ],
     points: ['Un son différent selon le repas', 'Le pourquoi de chaque son', 'Voyage dans le système digestif', 'Bruits écrits à l’écran', 'Jouable au clavier', 'Images créées dans Blender'],
