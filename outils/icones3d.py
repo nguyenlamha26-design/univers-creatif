@@ -373,6 +373,23 @@ def _():
     sur(46, 40, feuille, 1.2)
     sur(20, 16, buisson, .7)
 
+@icone('bop-pop', '#ff9ac8', '#ff5f9e', '#ffd84a')
+def _():
+    def pieuvre():
+        m = mat('#8f55ff', .35, coat=.5); n = mat('#2b1840', .12, coat=1); b = mat('#ffffff', .3, emi=.6)
+        bille(0, 0, .62, .5, m, (1, .92, .9)); [bille(.44 * math.cos(a), .4 * math.sin(a), .2, .19, m, (1, 1, .85)) for a in [k * math.tau / 8 + .39 for k in range(8)]]
+        for s in (-1, 1): bille(s * .18, -.44, .64, .062, n, (1, .5, 1.2)); bille(s * .18 - .02, -.475, .67, .02, b); bille(s * .31, -.37, .53, .055, mat('#ff9ad0', .6), (1.2, .4, .8))
+        bille(0, -.47, .54, .035, n, (1, .4, 1.1))
+    flotte(0, -.1, .3, pieuvre, 1.12)
+    def popit():
+        for i, c in enumerate(('#ff4d5e', '#ffd23a', '#35b0ff')):
+            bloc(0, 0, .16 + (2 - i) * .19, .6, .1, .19, mat(c, .4), .04)
+            for k in (-1, 0, 1): bille(k * .185, -.045, .16 + (2 - i) * .19, .072, mat(c, .35), (1, .7, 1))
+    sur(-46, 40, popit, 1.0, 14)
+    def cubes(): [bloc(x, y, z, .2, .2, .2, mat(c, .4), .025) for x, y, z, c in ((-.11, 0, .1, '#5fd86a'), (.11, 0, .1, '#5fd86a'), (0, 0, .31, '#ff5a6e'))]
+    sur(46, 40, cubes, 1.15, 20)
+    for x, z, r, c in ((-.95, 1.3, .17, '#6fd8ff'), (1.0, 1.35, .13, '#ffd23a'), (.8, .98, .08, '#ffffff'), (-.68, 1.66, .08, '#ffffff')): flotte(x, -.25, z, lambda: bille(0, 0, 0, r, mat(c, .05, coat=1, emi=.12)), 1)
+
 @icone('univers', '#ffb45e', '#f07a4a', '#ffe0a0', 'bandes')
 def _():
     C.z = 0; [flotte(x, -.3, z, lambda: plaque(etoile(e, .3, 4), .06, mat('#fff3c4', .3, emi=1.6), bev=.01), 1) for x, z, e in ((-1.05, .95, .26), (1.12, 1.0, .16))]

@@ -12,3 +12,4 @@ Sitemap: https://nguyenlamha26-design.github.io/entrevo/sitemap.xml
 Sitemap: https://nguyenlamha26-design.github.io/quizzeria/sitemap.xml
 Sitemap: https://nguyenlamha26-design.github.io/preciosa/sitemap.xml
 Sitemap: https://nguyenlamha26-design.github.io/sagio/sitemap.xml
+Sitemap: https://nguyenlamha26-design.github.io/bop-pop/sitemap.xml

@@ -1,6 +1,7 @@
 // Référencement Google de toutes les créations : balises SEO, données structurées et plans de site.
 //
-//   node univers-creatif/outils/seo.mjs
+//   node univers-creatif/outils/seo.mjs            (tous les sites)
+//   node univers-creatif/outils/seo.mjs bop-pop univers-creatif   (seulement ceux-là)
 //
 // Pour chaque site public, ajoute dans le <head> de sa page d'accueil, entre
 // <!-- SEO:debut --> et <!-- SEO:fin --> (relancer remplace ce bloc, rien n'est doublé) :
@@ -52,6 +53,8 @@ const SITES = [
     categorie: 'LifestyleApplication', langues: ['vi', 'fr', 'en'] },
   { id: 'sagio', page: 'sagio/index.html', url: 'https://nguyenlamha26-design.github.io/sagio/', nom: 'SAGIO',
     categorie: 'EducationalApplication', langues: ['fr', 'en', 'vi', 'es'] },
+  { id: 'bop-pop', page: 'bop-pop/index.html', url: 'https://nguyenlamha26-design.github.io/bop-pop/', nom: 'BÓP POP',
+    categorie: 'GameApplication', langues: ['fr', 'en', 'vi'] },
   { id: 'vi-khon', page: 'vi-khon/public/index.html', url: 'https://vi-khon.onrender.com/', nom: 'Ví Khôn',
     categorie: 'FinanceApplication', langues: ['vi'] },
   { id: 'bien-xanh', page: 'bien-xanh/public/index.html', url: 'https://mer-bleue-apaisante.onrender.com/', nom: 'Mer Bleue Apaisante',
@@ -74,8 +77,10 @@ function sitemap(urls) {
     urls.map((u) => `  <url><loc>${html(u)}</loc><lastmod>${aujourdhui}</lastmod></url>`).join('\n') + '\n</urlset>\n';
 }
 
+const seulement = process.argv.slice(2);
 const plansGithub = [];
 for (const s of SITES) {
+  if (seulement.length && !seulement.includes(s.id)) { if (s.url.startsWith(RACINE_GITHUB)) plansGithub.push(`${s.url}sitemap.xml`); continue; }
   const fichier = path.join(racine, s.page);
   let page = fs.readFileSync(fichier, 'utf8');
   const crlf = page.includes('\r\n');

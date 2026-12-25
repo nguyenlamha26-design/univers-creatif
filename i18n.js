@@ -396,6 +396,26 @@ const TEXTES = [
   ['Recherche sans accents', 'Accent-free search', 'Tìm kiếm không cần dấu', 'Búsqueda sin tildes'],
   ['Favoris et question au hasard', 'Favourites and random question', 'Mục yêu thích và câu hỏi ngẫu nhiên', 'Favoritos y pregunta al azar'],
 
+  // BÓP POP
+  ['Jouets ASMR à écraser, éclater et craquer', 'ASMR toys to squish, pop and crack', 'Đồ chơi ASMR để bóp, nổ và làm vỡ', 'Juguetes ASMR para aplastar, explotar y romper'],
+  ['Une étagère de jouets relaxants à toucher du bout des doigts : squishies qui remontent tout doucement, slimes à étirer, papier bulle, pop-it, clavier clic-clac, savon en cubes, billes d’eau et œufs surprise. De vrais sons enregistrés, des ambiances (pluie, mer, feu, ronron, forêt) et des images créées dans Blender. Jouable au doigt, à la souris ou au clavier, avec un mode mains libres et des bruits écrits, en français, anglais et vietnamien.',
+    'A shelf of relaxing toys at your fingertips: slow-rising squishies, stretchy slimes, bubble wrap, pop-its, a clicky keyboard, soap cubes, water beads and surprise eggs. Real recorded sounds, ambiences (rain, sea, fire, purring, forest) and images made in Blender. Play by touch, mouse or keyboard, with a hands-free mode and written sounds, in French, English and Vietnamese.',
+    'Một kệ đồ chơi thư giãn ngay đầu ngón tay: squishy phồng lại từ từ, slime kéo giãn, giấy bong bóng, pop-it, bàn phím lách cách, xà phòng cắt khối, hạt nở và trứng bất ngờ. Âm thanh thu thật, âm nền (mưa, biển, lửa, mèo gừ gừ, rừng) và hình ảnh làm bằng Blender. Chơi bằng tay, chuột hoặc bàn phím, có chế độ rảnh tay và hiện chữ tiếng động, bằng tiếng Pháp, tiếng Anh và tiếng Việt.',
+    'Un estante de juguetes relajantes al alcance de los dedos: squishies que suben despacio, slimes para estirar, plástico de burbujas, pop-its, un teclado que hace clic, jabón en cubos, perlas de agua y huevos sorpresa. Sonidos reales grabados, ambientes (lluvia, mar, fuego, ronroneo, bosque) e imágenes creadas en Blender. Se juega con el dedo, el ratón o el teclado, con modo manos libres y sonidos escritos, en francés, inglés y vietnamita.'],
+  ['jouets', 'toys', 'món đồ chơi', 'juguetes'],
+  ['modèles', 'styles', 'mẫu', 'modelos'],
+  ['Squishies, slime et papier bulle', 'Squishies, slime and bubble wrap', 'Squishy, slime và giấy bong bóng', 'Squishies, slime y plástico de burbujas'],
+  ['Vrais sons enregistrés', 'Real recorded sounds', 'Âm thanh thu thật', 'Sonidos reales grabados'],
+  ['Cinq ambiances relaxantes', 'Five relaxing ambiences', 'Năm âm nền thư giãn', 'Cinco ambientes relajantes'],
+  ['Mode mains libres', 'Hands-free mode', 'Chế độ rảnh tay', 'Modo manos libres'],
+  ['Jouable au clavier', 'Playable with a keyboard', 'Chơi được bằng bàn phím', 'Se juega con el teclado'],
+  ['Images créées dans Blender', 'Images made in Blender', 'Hình ảnh làm bằng Blender', 'Imágenes creadas en Blender'],
+  // description publiée par le site (reprise par maj-fiches.mjs)
+  ['Jouets ASMR gratuits à écraser dans le navigateur : squishies, slime, papier bulle, pop-it, savon en cubes, billes d’eau et œufs surprise, avec de vrais sons, en français, anglais et vietnamien.',
+    'Free ASMR toys to squish in your browser: squishies, slime, bubble wrap, pop-its, soap cubes, water beads and surprise eggs, with real sounds, in French, English and Vietnamese.',
+    'Đồ chơi ASMR miễn phí để bóp ngay trên trình duyệt: squishy, slime, giấy bong bóng, pop-it, xà phòng cắt khối, hạt nở và trứng bất ngờ, với âm thanh thật, bằng tiếng Pháp, tiếng Anh và tiếng Việt.',
+    'Juguetes ASMR gratuitos para aplastar en el navegador: squishies, slime, plástico de burbujas, pop-its, jabón en cubos, perlas de agua y huevos sorpresa, con sonidos reales, en francés, inglés y vietnamita.'],
+
   // Vidéos
   ['Promo en 20 secondes', '20-second promo', 'Quảng bá trong 20 giây', 'Promo en 20 segundos'],
   ['Guide de SimulEntreprise', 'SimulEntreprise guide', 'Hướng dẫn SimulEntreprise', 'Guía de SimulEntreprise'],
