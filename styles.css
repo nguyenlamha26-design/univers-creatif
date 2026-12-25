@@ -38,7 +38,7 @@ h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; margin: 
   border-bottom: 1px solid var(--bord);
 }
 .marque { text-decoration: none; font-family: 'Fraunces', serif; font-size: 1.15rem; display: flex; gap: 8px; align-items: center; }
-.marque-astre { display: inline-block; animation: tourne 14s linear infinite; }
+.marque-astre { width: 34px; height: 34px; vertical-align: -9px; animation: flotte 6s ease-in-out infinite; }
 .barre nav { display: flex; gap: clamp(12px, 3vw, 28px); }
 .barre nav a { text-decoration: none; color: var(--pale); font-size: .95rem; transition: color .2s; }
 .barre nav a:hover { color: var(--or); }
@@ -126,6 +126,30 @@ h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; margin: 
   animation: orbite 9s linear infinite;
 }
 
+/* Planètes rendues en 3D (icones/) */
+.planete-zone:has(.icone3d) { height: 230px; margin: -14px 0 8px; display: grid; place-items: center; }
+.planete-zone:has(.icone3d)::before {
+  content: ''; position: absolute; left: 50%; top: 58%; width: 230px; height: 190px; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c1) 38%, transparent), transparent);
+}
+.icone3d { position: relative; width: 240px; height: 240px; max-width: 100%; object-fit: contain; animation: flotte 7s ease-in-out infinite; transition: scale .5s cubic-bezier(.2,.8,.2,1), rotate .5s; }
+.carte:hover .icone3d { scale: 1.08; rotate: -3deg; }
+.mini3d { width: 30px; height: 30px; margin: -6px 8px -6px -4px; vertical-align: middle; }
+
+/* Planètes autour du titre d'accueil */
+.hero { position: relative; overflow: hidden; }
+.hero > :not(.hero-planetes) { position: relative; z-index: 1; }
+.hero-planetes { position: absolute; inset: 0; left: 50%; width: min(100vw, 1500px); transform: translateX(-50%); pointer-events: none; }
+.hero-planetes img { position: absolute; width: var(--t); height: var(--t); left: var(--x); top: var(--y); animation: flotte var(--d, 8s) ease-in-out infinite; }
+.hero-planetes img:nth-child(1) { --t: clamp(150px, 17vw, 250px); --x: 3%; --y: 7%; --d: 8s; }
+.hero-planetes img:nth-child(2) { --t: clamp(150px, 17vw, 250px); --x: calc(97% - var(--t)); --y: 9%; --d: 9s; }
+.hero-planetes img:nth-child(3) { --t: clamp(110px, 12vw, 180px); --x: 1%; --y: 45%; --d: 7s; }
+.hero-planetes img:nth-child(4) { --t: clamp(110px, 12vw, 180px); --x: calc(99% - var(--t)); --y: 47%; --d: 7.5s; }
+.hero-planetes img:nth-child(5) { --t: clamp(130px, 14vw, 210px); --x: 14%; --y: 70%; --d: 10s; }
+.hero-planetes img:nth-child(6) { --t: clamp(130px, 14vw, 210px); --x: 72%; --y: 70%; --d: 8.5s; }
+
+@media (max-width: 900px) { .hero-planetes img:nth-child(3), .hero-planetes img:nth-child(4) { display: none; } }
+
 .carte h3 { font-size: 1.6rem; }
 .accroche { color: var(--c3); font-style: italic; font-family: 'Fraunces', serif; margin: 4px 0 12px; }
 .description { color: var(--pale); line-height: 1.55; margin: 0 0 18px; }
@@ -186,12 +210,12 @@ h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; margin: 
   background: linear-gradient(135deg, rgba(255,210,122,.1), rgba(192,132,252,.08));
   border: 1px solid var(--bord);
 }
-.apropos-astre { font-size: 4rem; color: var(--or); animation: tourne 30s linear infinite; }
+.apropos-astre { flex: none; width: 170px; height: 170px; animation: flotte 8s ease-in-out infinite; }
 .apropos-carte p { color: var(--pale); line-height: 1.6; font-size: 1.05rem; max-width: 720px; }
 
 .pied { text-align: center; color: var(--pale); font-size: .85rem; padding: 40px 20px 50px; }
 
-@keyframes tourne { to { transform: rotate(360deg); } }
+@keyframes flotte { 50% { transform: translateY(-9px); } }
 @keyframes orbite {
   from { transform: rotate(0deg) translateX(100px) rotate(0deg) scaleY(.27); }
   to   { transform: rotate(360deg) translateX(100px) rotate(-360deg) scaleY(.27); }
@@ -201,6 +225,13 @@ h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; margin: 
 @media (max-width: 600px) {
   .barre nav a[href="#apropos"], .barre nav a[href="#videos"] { display: none; }
   .apropos-carte { flex-direction: column; text-align: center; }
+  /* Au téléphone : deux planètes en haut, deux en bas, jamais sur le texte */
+  .hero { padding-top: 170px; padding-bottom: 170px; }
+  .hero-planetes img:nth-child(1) { --t: 150px; --x: 4%; --y: 10px; }
+  .hero-planetes img:nth-child(2) { --t: 150px; --x: calc(96% - 150px); --y: 10px; }
+  .hero-planetes img:nth-child(5) { --t: 140px; --x: 6%; --y: calc(100% - 155px); }
+  .hero-planetes img:nth-child(6) { --t: 140px; --x: calc(94% - 140px); --y: calc(100% - 155px); }
+  .hero-planetes img:nth-child(3), .hero-planetes img:nth-child(4) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

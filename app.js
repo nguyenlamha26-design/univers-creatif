@@ -15,6 +15,9 @@
   // ---- Mise à jour automatique : nom, accroche et description tels que publiés par chaque site
   //      (fiches.json, régénéré chaque heure par outils/maj-fiches.mjs). Sans ce fichier, data.js suffit.
   let releve = null;
+  // Icônes 3D (icones/<id>.webp, rendues par outils/icones3d.py) : pour les créations de data.js seulement ;
+  // un site ajouté tout seul garde la planète dessinée avec son emoji.
+  const avecIcone = new Set(CREATIONS.map((c) => c.id));
   // Visites (Supabase), chargées en parallèle ; null si le compteur n'est pas encore en place.
   const chargerVisites = async () => {
     const cfg = AUTO?.visites;
@@ -105,6 +108,7 @@
   ].filter(Boolean).map(([n, t]) => `<div><strong>${n}</strong><span>${t}</span></div>`).join('');
 
   // ---- Cartes-planètes
+  const planeteDessinee = (c, i) => `<div class="anneau"></div><div class="planete">${c.emoji}</div><div class="lune" style="animation-delay:-${i * 2.3}s"></div>`;
   const grille = $('#grille');
   CREATIONS.forEach((c, i) => {
     const carte = el('article', 'carte');
@@ -117,9 +121,7 @@
     const cible = externe ? ' target="_blank" rel="noopener"' : '';
     carte.innerHTML = `
       <div class="planete-zone" aria-hidden="true">
-        <div class="anneau"></div>
-        <div class="planete">${c.emoji}</div>
-        <div class="lune" style="animation-delay:-${i * 2.3}s"></div>
+        ${avecIcone.has(c.id) ? `<img class="icone3d" src="icones/${c.id}.webp" alt="" width="480" height="480" loading="lazy" decoding="async" style="animation-delay:-${i * 1.3}s">` : planeteDessinee(c, i)}
       </div>
       <h3>${esc(c.nom)}</h3>
       ${c.accroche ? `<p class="accroche">${esc(c.accroche)}</p>` : ''}
@@ -135,6 +137,8 @@
           ? `<span class="explorer prive" title="${esc(t('carte.bientotTitre'))}">${t('carte.bientot')}</span>`
           : `<a class="explorer" href="${esc(lienDe(c))}"${cible}>${t('carte.explorer')} ${externe ? '↗' : '→'}</a>`}
       </div>`;
+    // Image manquante : on revient à la planète dessinée
+    carte.querySelector('.icone3d')?.addEventListener('error', (e) => { e.target.parentElement.innerHTML = planeteDessinee(c, i); });
     grille.append(carte);
   });
 
@@ -231,7 +235,7 @@
       const nb = (k) => (s[k] != null ? fmt.format(s[k]) : s.prive ? prive : '<span class="vide">—</span>');
       const lien = lienDe(c);
       return `<tr>
-        <th scope="row"><span class="pastille" style="--p:${c.planete?.[0] || '#ffd27a'}" aria-hidden="true"></span>${lien ? `<a href="${esc(lien)}" target="_blank" rel="noopener">${esc(c.nom)}</a>` : esc(c.nom)}</th>
+        <th scope="row">${avecIcone.has(c.id) ? `<img class="mini3d" src="icones/${c.id}.webp" alt="" width="30" height="30" loading="lazy">` : `<span class="pastille" style="--p:${c.planete?.[0] || '#ffd27a'}" aria-hidden="true"></span>`}${lien ? `<a href="${esc(lien)}" target="_blank" rel="noopener">${esc(c.nom)}</a>` : esc(c.nom)}</th>
         ${visites ? (/claude\.ai\//.test(c.enLigne || '') ? `<td class="nombre"><span class="vide" title="${esc(t('info.sansCompteur'))}">—</span></td><td class="nombre"><span class="vide">—</span></td>` : `<td class="nombre">${fmt.format(v7[c.id] || 0)}</td><td class="nombre"${vDepuis[c.id] ? ` title="${esc(t('info.depuis', new Date(vDepuis[c.id] + 'T12:00').toLocaleDateString(LOCALE, { dateStyle: 'long' })))}"` : ''}>${fmt.format(vTotal[c.id] || 0)}</td>`) : ''}
         <td>${etat}</td><td>${reponse}</td><td class="nombre">${dispo}</td><td>${maj}</td>
         <td class="nombre">${nb('majMois')}</td><td class="nombre">${nb('majTotal')}</td>

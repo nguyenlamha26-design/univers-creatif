@@ -110,6 +110,7 @@ for (const s of SITES) {
   ajouter('og:locale', `<meta property="og:locale" content="${LOCALES[langue]}">`);
   for (const l of s.langues.slice(1)) b.push(`<meta property="og:locale:alternate" content="${LOCALES[l]}">`);
   ajouter('twitter:card', '<meta name="twitter:card" content="summary">');
+  if (s.id === 'univers-creatif') ajouter('og:image', `<meta property="og:image" content="${UNIVERS}icones/univers.png">`);
 
   const auteur = { '@type': 'Person', name: AUTEUR, address: { '@type': 'PostalAddress', addressLocality: 'Rimouski', addressRegion: 'QC', addressCountry: 'CA' } };
   const donnees = s.type === 'WebSite'
