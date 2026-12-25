@@ -261,7 +261,7 @@ const CREATIONS = [
     nom: 'AppreÑOL',
     accroche: 'Apprendre l’espagnol en français et en anglais',
     description:
-      'Un site pour apprendre l’espagnol du niveau A1 au C1, avec le français ou l’anglais comme langue d’appui. 86 leçons illustrées avec quiz et 13 à 30 exercices de fin de leçon, un atelier d’exercices de neuf types (dictée, chasse à l’erreur, mots à associer ou à classer, phrases à transformer…), un conjugueur de 159 verbes sur 11 temps, plus de 16 700 mots en 743 thèmes à apprendre en six jeux, et une lecture du jour parmi 95 articles, histoires et légendes traditionnelles annotés. Une section Expressions présente 68 expressions espagnoles avec leur histoire (d’où vient « estar en Babia » ?) et 49 « phrasal verbs » espagnols, avec un quiz. Aussi : 145 conversations à jouer, en choisissant ses réponses ou en écrivant et parlant librement (Claude joue le personnage sur claude.ai), les fiches de 21 pays, un test de niveau et le suivi des progrès, en verre dépoli, thème clair ou sombre.',
+      'Un site pour apprendre l’espagnol du niveau A1 au C1, avec le français ou l’anglais comme langue d’appui. 86 leçons illustrées avec quiz et 13 à 30 exercices de fin de leçon, un atelier d’exercices de neuf types (dictée, chasse à l’erreur, mots à associer ou à classer, phrases à transformer…), un conjugueur de 159 verbes sur 11 temps, plus de 16 700 mots en 743 thèmes à apprendre en six jeux, et une lecture du jour parmi 95 articles, histoires et légendes traditionnelles annotés. Un atelier d’écriture propose 70 sujets, du message au conte, avec un correcteur qui repère et explique les fautes (et une correction complète par Claude sur claude.ai). Une section Expressions présente 68 expressions espagnoles avec leur histoire (d’où vient « estar en Babia » ?) et 49 « phrasal verbs » espagnols, avec un quiz. Aussi : 145 conversations à jouer, en choisissant ses réponses ou en écrivant et parlant librement (Claude joue le personnage sur claude.ai), les fiches de 21 pays, un test de niveau et le suivi des progrès, en verre dépoli, thème clair ou sombre.',
     emoji: '🧩',
     planete: ['#f2a516', '#e8553d', '#0fa3a3'],
     categories: ['Apprendre', 'Voyage'],
@@ -270,7 +270,7 @@ const CREATIONS = [
       ['159', 'verbes'],
       ['16 700+', 'mots'],
     ],
-    points: ['Conjugueur avec exercices', 'Vocabulaire en jeux', 'Lecture du jour annotée', 'Expressions et leur histoire', '2 222 exercices de neuf types', '145 conversations, réponses libres ou au choix', 'Progrès sauvegardés sur le compte Claude'],
+    points: ['Conjugueur avec exercices', 'Vocabulaire en jeux', 'Lecture du jour annotée', 'Expressions et leur histoire', 'Atelier d’écriture : 70 sujets et un correcteur', '2 222 exercices de neuf types', '145 conversations, réponses libres ou au choix', 'Progrès sauvegardés sur le compte Claude'],
     langues: ['FR', 'EN'],
     lien: '../mosaico/',
     // Publié comme page claude.ai : visible par les personnes avec qui elle est partagée.
