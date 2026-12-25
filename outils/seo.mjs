@@ -55,6 +55,8 @@ const SITES = [
     categorie: 'EducationalApplication', langues: ['fr', 'en', 'vi', 'es'] },
   { id: 'bop-pop', page: 'bop-pop/index.html', url: 'https://nguyenlamha26-design.github.io/bop-pop/', nom: 'BÓP POP',
     categorie: 'GameApplication', langues: ['fr', 'en', 'vi'] },
+  { id: 'toot-lab', page: 'toot-lab/index.html', url: 'https://nguyenlamha26-design.github.io/toot-lab/', nom: 'TOOT LAB',
+    categorie: 'EducationalApplication', langues: ['en'] },
   { id: 'vi-khon', page: 'vi-khon/public/index.html', url: 'https://vi-khon.onrender.com/', nom: 'Ví Khôn',
     categorie: 'FinanceApplication', langues: ['vi'] },
   { id: 'bien-xanh', page: 'bien-xanh/public/index.html', url: 'https://mer-bleue-apaisante.onrender.com/', nom: 'Mer Bleue Apaisante',

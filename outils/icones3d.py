@@ -390,6 +390,20 @@ def _():
     sur(46, 40, cubes, 1.15, 20)
     for x, z, r, c in ((-.95, 1.3, .17, '#6fd8ff'), (1.0, 1.35, .13, '#ffd23a'), (.8, .98, .08, '#ffffff'), (-.68, 1.66, .08, '#ffffff')): flotte(x, -.25, z, lambda: bille(0, 0, 0, r, mat(c, .05, coat=1, emi=.12)), 1)
 
+@icone('toot-lab', '#ffd257', '#ffab2e', '#ff6f9d')
+def _():
+    def pip():
+        m = mat('#5b8df6', .4, coat=.4); n = mat('#2a1540', .12, coat=1); b = mat('#ffffff', .3, emi=.5)
+        bille(0, 0, .42, .46, m, (1, .85, 1)); bille(0, 0, 1.05, .42, m, (1.08, .9, .92)); [bille(s * .3, .05, 1.38, .1, m) for s in (-1, 1)]; [bille(s * .2, -.1, .06, .15, m, (1, 1.3, .8)) for s in (-1, 1)]
+        bille(0, -.27, .42, .28, mat('#5a1740', .6), (1, .5, 1.1)); fil([(-.14, -.45, .56), (.14, -.46, .56), (.14, -.47, .43), (-.14, -.47, .43), (-.14, -.46, .29), (.12, -.44, .29)], .052, mat('#ff9ec4', .28, coat=.8))
+        for s in (-1, 1): fil([(s * .1, -.375, 1.08), (s * .17, -.36, 1.14), (s * .24, -.34, 1.08)], .022, n); bille(s * .3, -.3, .95, .06, mat('#ff6f9d', .6), (1.2, .4, .8))
+        bille(0, -.385, .95, .07, mat('#6b1238', .4), (1.3, .4, .8))
+    flotte(-.05, -.1, .3, pip, 1.0)
+    def pouf(r, c): bille(0, 0, 0, r, mat(c, .9, coat=0)); [bille(r * .8 * math.cos(a), -.02, r * .6 * math.sin(a), r * .62, mat(c, .9, coat=0)) for a in [k * math.tau / 6 for k in range(6)]]
+    flotte(.88, -.15, .72, lambda: pouf(.2, '#d5dc6a'), 1); flotte(1.1, -.1, 1.2, lambda: pouf(.13, '#e8ecaa'), 1); flotte(-.95, -.2, 1.35, lambda: pouf(.09, '#fff7e6'), 1)
+    def haricots(): [bille(x, y, z, .12, mat('#b5361f', .22, coat=.9), (1.45, .85, .8), (0, 0, a)) for x, y, z, a in ((-.16, 0, .1, .4), (.14, -.05, .1, -.5), (0, 0, .26, .1))]
+    sur(-46, 40, haricots, 1.15)
+
 @icone('univers', '#ffb45e', '#f07a4a', '#ffe0a0', 'bandes')
 def _():
     C.z = 0; [flotte(x, -.3, z, lambda: plaque(etoile(e, .3, 4), .06, mat('#fff3c4', .3, emi=1.6), bev=.01), 1) for x, z, e in ((-1.05, .95, .26), (1.12, 1.0, .16))]
