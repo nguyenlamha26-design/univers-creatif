@@ -261,7 +261,7 @@ const CREATIONS = [
     nom: 'AppreÑOL',
     accroche: 'Apprendre l’espagnol en français et en anglais',
     description:
-      'Un site pour apprendre l’espagnol du niveau A1 au C1, avec le français ou l’anglais comme langue d’appui. 86 leçons illustrées avec quiz et 13 à 30 exercices de fin de leçon, un atelier d’exercices de neuf types (dictée, chasse à l’erreur, mots à associer ou à classer, phrases à transformer…), un conjugueur de 159 verbes sur 11 temps, plus de 16 700 mots en 743 thèmes à apprendre en six jeux, et une lecture du jour parmi 95 articles, histoires et légendes traditionnelles annotés. Ñico, un ajolote mascotte, explique les erreurs, et chaque leçon se termine par une petite scène jouée ; quêtes du jour, badge du mois, coffres et boutique donnent envie de revenir. Un atelier d’écriture propose 70 sujets, du message au conte, avec un correcteur qui repère et explique les fautes (et une correction complète par Claude sur claude.ai). Une section Expressions présente 68 expressions espagnoles avec leur histoire (d’où vient « estar en Babia » ?) et 49 « phrasal verbs » espagnols, avec un quiz. Aussi : 210 conversations à jouer, au choix en immersion 3D dans 18 lieux (boulangerie, école, banque, hôpital, avion, plage, gare…), où les personnages se déplacent et où l’on se promène pour trouver et étudier les mots, avec leur prononciation et leur sens, ou en mode classique, en écrivant et parlant librement (Claude joue le personnage sur claude.ai), les fiches de 21 pays, un test de niveau et le suivi des progrès, en verre dépoli, thème clair ou sombre.',
+      'Un site pour apprendre l’espagnol du niveau A1 au C1, avec le français ou l’anglais comme langue d’appui. 86 leçons illustrées avec quiz et 13 à 30 exercices de fin de leçon, un atelier d’exercices de neuf types (dictée, chasse à l’erreur, mots à associer ou à classer, phrases à transformer…), un conjugueur de 159 verbes sur 11 temps, plus de 16 700 mots en 743 thèmes à apprendre en six jeux, et une lecture du jour parmi 95 articles, histoires et légendes traditionnelles annotés. Ñico, un ajolote mascotte, explique les erreurs, et chaque leçon se termine par une petite scène jouée ; quêtes du jour, badge du mois, coffres et boutique donnent envie de revenir. Un atelier d’écriture propose 70 sujets, du message au conte, avec un correcteur qui repère et explique les fautes (et une correction complète par Claude sur claude.ai). Une section Expressions présente 68 expressions espagnoles avec leur histoire (d’où vient « estar en Babia » ?) et 49 « phrasal verbs » espagnols, avec un quiz. Aussi : 160 conversations à jouer, au choix en immersion 3D (boulangerie, école, banque, hôpital, avion et huit autres lieux, avec la prononciation et le sens de chaque mot) ou en mode classique, en écrivant et parlant librement (Claude joue le personnage sur claude.ai), les fiches de 21 pays, un test de niveau et le suivi des progrès, en verre dépoli, thème clair ou sombre.',
     emoji: '🧩',
     planete: ['#f2a516', '#e8553d', '#0fa3a3'],
     categories: ['Apprendre', 'Voyage'],
@@ -270,7 +270,7 @@ const CREATIONS = [
       ['159', 'verbes'],
       ['16 700+', 'mots'],
     ],
-    points: ['Mascotte Ñico, quêtes et badge du mois', '86 scènes jouées après les leçons', 'Conjugueur avec exercices', 'Vocabulaire en jeux et chasse aux mots en 3D', 'Lecture du jour annotée', 'Expressions et leur histoire', 'Atelier d’écriture : 70 sujets et un correcteur', '2 222 exercices de neuf types', '210 conversations, en 3D dans 18 lieux ou en mode classique', 'Progrès sauvegardés sur le compte Claude'],
+    points: ['Mascotte Ñico, quêtes et badge du mois', '86 scènes jouées après les leçons', 'Conjugueur avec exercices', 'Vocabulaire en jeux', 'Lecture du jour annotée', 'Expressions et leur histoire', 'Atelier d’écriture : 70 sujets et un correcteur', '2 222 exercices de neuf types', '160 conversations, en 3D dans 13 lieux ou en mode classique', 'Progrès sauvegardés sur le compte Claude'],
     langues: ['FR', 'EN'],
     lien: '../mosaico/',
     // Publié comme page claude.ai : visible par les personnes avec qui elle est partagée.
@@ -319,13 +319,13 @@ const CREATIONS = [
     nom: 'SAGIO',
     accroche: 'Les grandes questions « Pourquoi ? »',
     description:
-      'Une encyclopédie des « pourquoi ? » dans l’esprit des « 10 vạn câu hỏi vì sao » : pourquoi le ciel est bleu, pourquoi les chats ronronnent, pourquoi la glace flotte… 2 948 questions en trente-sept catégories (espace, animaux, dinosaures, corps humain, sommeil, technologie, transports, architecture, mais aussi histoire, Vietnam, littérature, mode, crime, psychologie, cuisine, sports, jeux et langues), expliquées simplement, chacune avec une petite animation qui montre la réponse, un fait étonnant et un lien vers la source (NASA, NOAA, Wikipédia). En verre dépoli, thème clair ou sombre, avec recherche, question au hasard et favoris.',
+      'Une encyclopédie des « pourquoi ? » dans l’esprit des « 10 vạn câu hỏi vì sao » : pourquoi le ciel est bleu, pourquoi les chats ronronnent, pourquoi la glace flotte… 2 998 questions en trente-neuf catégories (espace, animaux, dinosaures, corps humain, sommeil, technologie, transports, architecture, mais aussi histoire, Vietnam, littérature, mode, crime, psychologie, cuisine, sports, jeux, musique, école et langues), expliquées simplement, chacune avec une petite animation qui montre la réponse, un fait étonnant et un lien vers la source (NASA, NOAA, Wikipédia). En verre dépoli, thème clair ou sombre, avec recherche, question au hasard et favoris.',
     emoji: '❓',
     planete: ['#a99bff', '#6d5cf5', '#ff9ccf'],
     categories: ['Apprendre'],
     chiffres: [
-      ['2 948', 'questions'],
-      ['37', 'catégories'],
+      ['2 998', 'questions'],
+      ['39', 'catégories'],
       ['4', 'langues'],
     ],
     points: ['Espace, dinosaures, monuments, Vietnam, sommeil…', 'Une animation par réponse', 'Un fait étonnant par question', 'Sources vérifiables', 'Recherche sans accents', 'Favoris et question au hasard'],
