@@ -318,13 +318,13 @@ const CREATIONS = [
     nom: 'SAGIO',
     accroche: 'Les grandes questions « Pourquoi ? »',
     description:
-      'Une encyclopédie des « pourquoi ? » dans l’esprit des « 10 vạn câu hỏi vì sao » : pourquoi le ciel est bleu, pourquoi les chats ronronnent, pourquoi la glace flotte… 2 998 questions en trente-neuf catégories (espace, animaux, dinosaures, corps humain, sommeil, technologie, transports, architecture, mais aussi histoire, Vietnam, littérature, mode, crime, psychologie, cuisine, sports, jeux, musique, école et langues), expliquées simplement, chacune avec une petite animation qui montre la réponse, un fait étonnant et un lien vers la source (NASA, NOAA, Wikipédia). En verre dépoli, thème clair ou sombre, avec recherche, question au hasard et favoris.',
+      'Une encyclopédie des « pourquoi ? » dans l’esprit des « 10 vạn câu hỏi vì sao » : pourquoi le ciel est bleu, pourquoi les chats ronronnent, pourquoi la glace flotte… 3 522 questions en soixante-dix-sept catégories (espace, animaux, dinosaures, corps humain, sommeil, technologie, transports, architecture, mais aussi histoire, Vietnam, littérature, mode, crime, psychologie, cuisine, sports, jeux, musique, école et langues), expliquées simplement, chacune avec une petite animation qui montre la réponse, un fait étonnant et un lien vers la source (NASA, NOAA, Wikipédia). En verre dépoli, thème clair ou sombre, avec recherche, question au hasard et favoris.',
     emoji: '❓',
     planete: ['#a99bff', '#6d5cf5', '#ff9ccf'],
     categories: ['Apprendre'],
     chiffres: [
-      ['2 998', 'questions'],
-      ['39', 'catégories'],
+      ['3 522', 'questions'],
+      ['77', 'catégories'],
       ['4', 'langues'],
     ],
     points: ['Espace, dinosaures, monuments, Vietnam, sommeil…', 'Une animation par réponse', 'Un fait étonnant par question', 'Sources vérifiables', 'Recherche sans accents', 'Favoris et question au hasard'],
