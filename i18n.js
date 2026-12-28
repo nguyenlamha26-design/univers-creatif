@@ -191,7 +191,7 @@ const TEXTES = [
   ['Jeu Castor & Harfang', 'Castor & Harfang game', 'Trò chơi Castor & Harfang', 'Juego Castor & Harfang'],
   ['Cocréé avec Cedrick Proulx', 'Co-created with Cedrick Proulx', 'Đồng sáng tạo với Cedrick Proulx', 'Cocreado con Cedrick Proulx'],
 
-  // Cap Études
+  // Orion
   ['Choisir son programme au cégep et à l’université', 'Choosing your program at CEGEP and university', 'Chọn ngành học ở cégep và đại học', 'Elegir tu programa en el cégep y la universidad'],
   ['Tests d’intérêts et de personnalité, parcours, préalables, calculateur de cote R et comparateur d’universités pour les élèves du secondaire et du cégep au Québec.',
     'Interest and personality tests, pathways, prerequisites, an R-score calculator and a university comparison tool for high school and CEGEP students in Quebec.',

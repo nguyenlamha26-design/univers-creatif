@@ -57,7 +57,7 @@ const CREATIONS = [
   },
   {
     id: 'cap-etudes',
-    nom: 'Cap Études',
+    nom: 'Orion',
     accroche: 'Choisir son programme au cégep et à l’université',
     description:
       'Un site d’orientation pour les élèves du secondaire et du cégep : fiches de programmes, d’écoles et de résidences, bourses d’admission, budget, dates à retenir, et une simulation animée d’une session (horaire, examens, imprévus, saisons).',

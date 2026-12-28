@@ -32,7 +32,7 @@ const SITES = [
     categorie: 'BusinessApplication', langues: ['fr', 'vi'], lang: 'fr',
     description: 'Odyssa, simulateur gratuit pour entreprendre au Québec : démarrer, acheter ou reprendre une entreprise dans les 17 régions, coach IA, plan du local en 3D et jeu de gestion.',
     noscript: 'Odyssa est un simulateur entrepreneurial gratuit pour les 17 régions du Québec : parcours guidés (démarrage, acquisition, fusion, succursale, succession, redressement), coach virtuel propulsé par l’IA, plan du local en 2D et en 3D, et simulation-jeu d’entreprise. Créé par Lam Ha Nguyen et Cedrick Proulx.' },
-  { id: 'cap-etudes', page: 'orientation/index.html', url: 'https://nguyenlamha26-design.github.io/Cap-etudes/', nom: 'Cap Études',
+  { id: 'cap-etudes', page: 'orientation/index.html', url: 'https://nguyenlamha26-design.github.io/Cap-etudes/', nom: 'Orion',
     categorie: 'EducationalApplication', langues: ['fr'] },
   { id: 'chambres-secretes', page: 'jeu-evasion/index.html', url: 'https://nguyenlamha26-design.github.io/les-chambres-secretes/', nom: 'Les Chambres Secrètes',
     categorie: 'GameApplication', langues: ['fr', 'en', 'vi'],
