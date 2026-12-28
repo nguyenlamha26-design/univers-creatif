@@ -47,6 +47,8 @@ const SITES = [
     categorie: 'DesignApplication', langues: ['fr', 'en'], sousPages: true },
   { id: 'entrevo', page: 'entrevo/index.html', url: 'https://nguyenlamha26-design.github.io/entrevo/', nom: 'Entrevo',
     categorie: 'EducationalApplication', langues: ['fr', 'en', 'vi'] },
+  { id: 'apprenol', page: 'mosaico/index.html', url: 'https://nguyenlamha26-design.github.io/apprenol/', nom: 'AppreÑOL',
+    categorie: 'EducationalApplication', langues: ['fr', 'en'] },
   { id: 'quizzeria', page: 'quizzeria/index.html', url: 'https://nguyenlamha26-design.github.io/quizzeria/', nom: 'Quizzeria',
     categorie: 'EducationalApplication', langues: ['fr', 'en', 'vi'] },
   { id: 'preciosa', page: 'preciosa/index.html', url: 'https://nguyenlamha26-design.github.io/preciosa/', nom: 'Preciosa',
