@@ -259,9 +259,9 @@ const CREATIONS = [
   {
     id: 'mosaico',
     nom: 'AppreÑOL',
-    accroche: 'Apprendre l’espagnol en français et en anglais',
+    accroche: 'Apprendre l’espagnol en français, en anglais et en vietnamien',
     description:
-      'Un site gratuit et sans compte pour apprendre l’espagnol du niveau A1 au C1, avec le français ou l’anglais comme langue d’appui. 86 leçons illustrées avec quiz et exercices, un conjugueur de 159 verbes sur 11 temps, plus de 16 700 mots à apprendre en six jeux et 95 lectures annotées, légendes traditionnelles comprises. 210 conversations se jouent en 3D dans 18 lieux (boulangerie, école, banque, hôpital, avion, plage, gare…) : les personnages se déplacent, ont une voix de leur genre et de leur âge, et l’on se promène pour trouver et étudier les mots. Ñico, un ajolote mascotte, explique les erreurs ; quêtes du jour, badge du mois et boutique donnent envie de revenir. Aussi : un atelier d’écriture de 70 sujets avec correcteur, 68 expressions et leur histoire, les fiches de 21 pays et un test de niveau.',
+      'Un site gratuit et sans compte pour apprendre l’espagnol du niveau A1 au C1, avec le français, l’anglais ou le vietnamien comme langue d’appui (en vietnamien, le niveau A1 est entièrement traduit). 86 leçons illustrées avec quiz et exercices, un conjugueur de 159 verbes sur 11 temps, plus de 16 700 mots à apprendre en six jeux et 95 lectures annotées, légendes traditionnelles comprises. 210 conversations se jouent en 3D dans 18 lieux (boulangerie, école, banque, hôpital, avion, plage, gare…) : les personnages se déplacent, ont une voix de leur genre et de leur âge, et l’on se promène pour trouver et étudier les mots. Ñico, un ajolote mascotte, explique les erreurs ; quêtes du jour, badge du mois et boutique donnent envie de revenir. Aussi : un atelier d’écriture de 70 sujets avec correcteur, 136 expressions et leur histoire, 98 verbes à préposition, les fiches de 21 pays et un test de niveau.',
     emoji: '🧩',
     planete: ['#f2a516', '#e8553d', '#0fa3a3'],
     categories: ['Apprendre', 'Voyage'],
@@ -271,7 +271,7 @@ const CREATIONS = [
       ['16 700+', 'mots'],
     ],
     points: ['Mascotte Ñico, quêtes et badge du mois', '86 scènes jouées après les leçons', 'Conjugueur avec exercices', 'Vocabulaire en jeux et chasse aux mots en 3D', 'Lecture du jour annotée', 'Expressions et leur histoire', 'Atelier d’écriture : 70 sujets et un correcteur', '2 222 exercices de neuf types', '210 conversations, en 3D dans 18 lieux ou en mode classique', 'Gratuit, sans compte'],
-    langues: ['FR', 'EN'],
+    langues: ['FR', 'EN', 'VI'],
     lien: '../mosaico/',
     enLigne: 'https://nguyenlamha26-design.github.io/apprenol/',
   },
