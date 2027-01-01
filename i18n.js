@@ -370,6 +370,18 @@ const TEXTES = [
   ['Examen blanc et cartes mémoire', 'Mock exam and flashcards', 'Thi thử và thẻ ghi nhớ', 'Examen de prueba y tarjetas de memoria'],
   ['Méthodes, Pomodoro et planning', 'Methods, Pomodoro and schedule', 'Phương pháp, Pomodoro và lịch ôn', 'Métodos, Pomodoro y planificación'],
 
+  // Cinephile
+  ['Trouve ton prochain film, note ceux que tu as vus', 'Find your next film, rate the ones you’ve watched', 'Tìm bộ phim tiếp theo, chấm điểm những phim đã xem', 'Encuentra tu próxima película y puntúa las que has visto'],
+  ['Cinephile aide à choisir un film selon l’humeur, la durée, l’époque et la plateforme. Plus de 1 000 films iconiques et grandes sagas, des classements, et une bibliothèque personnelle avec des notes en demi-étoiles, des avis, une liste à voir, la progression dans chaque saga et des statistiques. En anglais, avec un compte simple : un pseudo et un code.', 'Cinephile helps you pick a film by mood, length, era and streaming service. More than 1,000 iconic films and great franchises, rankings, and a personal library with half-star ratings, notes, a watchlist, progress through each franchise and stats. In English, with a simple account: a username and a code.', 'Cinephile giúp bạn chọn phim theo tâm trạng, độ dài, thời kỳ và nền tảng xem phim. Hơn 1.000 phim kinh điển và loạt phim lớn, các bảng xếp hạng, và thư viện riêng với điểm nửa sao, cảm nhận, danh sách muốn xem, tiến độ từng loạt phim và thống kê. Bằng tiếng Anh, với tài khoản đơn giản: một tên và một mã.', 'Cinephile te ayuda a elegir una película según el ánimo, la duración, la época y la plataforma. Más de 1000 películas icónicas y grandes sagas, clasificaciones y una biblioteca personal con medias estrellas, opiniones, lista de pendientes, progreso en cada saga y estadísticas. En inglés, con una cuenta sencilla: un nombre y un código.'],
+  ['films', 'films', 'phim', 'películas'],
+  ['sagas', 'franchises', 'loạt phim', 'sagas'],
+  ['notes en demi-étoiles', 'half-star ratings', 'chấm điểm nửa sao', 'notas con medias estrellas'],
+  ['Choix selon l’humeur', 'Picks for your mood', 'Chọn phim theo tâm trạng', 'Elección según el ánimo'],
+  ['Classements', 'Rankings', 'Bảng xếp hạng', 'Clasificaciones'],
+  ['Bibliothèque personnelle', 'Personal library', 'Thư viện cá nhân', 'Biblioteca personal'],
+  ['Progression des sagas', 'Franchise progress', 'Tiến độ các loạt phim', 'Progreso de las sagas'],
+  ['Import depuis Preciosa', 'Import from Preciosa', 'Nhập từ Preciosa', 'Importación desde Preciosa'],
+
   // Preciosa (son accroche en ligne est trilingue)
   ['Journal personnel', 'Personal journal', 'Nhật ký cá nhân', 'Diario personal', 'Nhật ký cá nhân · Journal personnel · Personal journal'],
   ['Le journal de tes petites choses précieuses', 'The journal of your precious little things', 'Cuốn nhật ký những điều nhỏ bé quý giá của bạn', 'El diario de tus pequeñas cosas preciosas'],

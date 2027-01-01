@@ -314,6 +314,26 @@ const CREATIONS = [
     enLigne: 'https://nguyenlamha26-design.github.io/preciosa/',
   },
   {
+    id: 'cinephile',
+    nom: 'Cinephile',
+    accroche: 'Trouve ton prochain film, note ceux que tu as vus',
+    description:
+      'Cinephile aide à choisir un film selon l’humeur, la durée, l’époque et la plateforme. Plus de 1 000 films iconiques et grandes sagas, des classements, et une bibliothèque personnelle avec des notes en demi-étoiles, des avis, une liste à voir, la progression dans chaque saga et des statistiques. En anglais, avec un compte simple : un pseudo et un code.',
+    emoji: '🎬',
+    planete: ['#e0576b', '#7d1526', '#f0c978'],
+    categories: ['Bien-être'],
+    chiffres: [
+      ['1 000+', 'films'],
+      ['100+', 'sagas'],
+      ['5 ★', 'notes en demi-étoiles'],
+    ],
+    points: ['Choix selon l’humeur', 'Classements', 'Bibliothèque personnelle', 'Progression des sagas', 'Import depuis Preciosa'],
+    langues: ['EN'],
+    lien: '../cinephile/',
+    enLigne: 'https://nguyenlamha26-design.github.io/cinephile/',
+    garder: ['accroche', 'description'], // le site est en anglais : on garde les textes traduits d'ici
+  },
+  {
     id: 'sagio',
     nom: 'SAGIO',
     accroche: 'Les grandes questions « Pourquoi ? »',

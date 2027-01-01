@@ -53,6 +53,8 @@ const SITES = [
     categorie: 'EducationalApplication', langues: ['fr', 'en', 'vi'] },
   { id: 'preciosa', page: 'preciosa/index.html', url: 'https://nguyenlamha26-design.github.io/preciosa/', nom: 'Preciosa',
     categorie: 'LifestyleApplication', langues: ['vi', 'fr', 'en'] },
+  { id: 'cinephile', page: 'cinephile/index.html', url: 'https://nguyenlamha26-design.github.io/cinephile/', nom: 'Cinephile',
+    categorie: 'EntertainmentApplication', langues: ['en'] },
   { id: 'sagio', page: 'sagio/index.html', url: 'https://nguyenlamha26-design.github.io/sagio/', nom: 'SAGIO',
     categorie: 'EducationalApplication', langues: ['fr', 'en', 'vi', 'es'] },
   { id: 'bop-pop', page: 'bop-pop/index.html', url: 'https://nguyenlamha26-design.github.io/bop-pop/', nom: 'BÓP POP',

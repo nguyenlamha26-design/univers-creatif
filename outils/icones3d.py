@@ -360,6 +360,23 @@ def _():
     sur(-44, 44, photo, 1.1, 22)
     for x, z, e in ((-.85, 1.18, .12), (1.02, 1.3, .15), (-.72, 1.6, .07)): flotte(x, -.2, z, lambda: plaque(etoile(e, .28, 4), .04, mat('#fff6d0', .3, emi=1.4), bev=.008), 1)
 
+@icone('cinephile', '#e0576b', '#8f1b2e', '#f0c978')
+def _():
+    def clap():
+        noir, blanc = mat('#2b2328', .4), mat('#fff3e2', .4)
+        bloc(0, 0, 0, 1.25, .14, .82, noir, .05); [bloc(0, -.08, z, 1.0, .02, .035, blanc, .005) for z in (.12, -.06, -.24)]
+        for dz, r in ((.5, 0), (.72, .3)):
+            bloc(0 if not r else -.03, 0, dz, 1.25, .15, .17, noir, .03, (0, -r, 0))
+            for i in range(5):
+                x = -.48 + i * .24; bloc(x * math.cos(r) - (.03 if r else 0), -.075, dz + x * math.sin(r), .11, .02, .165, blanc, .004, (0, -r + .35, 0))
+    flotte(0, -.06, 1.05, clap, 1.02, (.05, .08, -.15))
+    def popcorn():
+        tour(0, 0, 0, [(0, 0), (.15, 0), (.21, .36), (.18, .36), (.13, .05), (0, .05)], mat('#ff5d6c', .4)); random.seed(4)
+        [bille(.13 * math.cos(k), .13 * math.sin(k), .38 + random.random() * .07, .07, mat('#fff0c2', .6)) for k in (0, 1, 2.1, 3.1, 4.2, 5.2)]; bille(0, 0, .46, .08, mat('#ffe08a', .6))
+    sur(-44, 44, popcorn, 1.15)
+    flotte(.92, -.3, 1.45, lambda: plaque(etoile(.26, .48, 5), .08, OR(), bev=.02), 1, (0, .2, -.15))
+    sur(46, 42, lambda: [tore(0, 0, .2, .17, .035, mat('#d9dce8', .25, .8), (PI / 2, 0, 0)), *[bille(.085 * math.cos(k), 0, .2 + .085 * math.sin(k), .045, mat('#d9dce8', .25, .8)) for k in (0, 1.57, 3.14, 4.71)]], 1.2)
+
 @icone('sagio', '#b3a4ff', '#7f6cf2', '#ffb8dc')
 def _():
     flotte(0, -.05, .98, lambda: texte('?', 0, 0, 0, 1.85, mat('#ff6fae', .22, coat=.9), .18, .055), 1, (.04, .05, -.18))
